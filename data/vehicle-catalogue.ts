@@ -813,4 +813,198 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     }
   ]
 },
+  {
+    "slug": "nissan-sentra-sv-2017",
+    "title": "Nissan Sentra SV 2017",
+    "price": null,
+    "bodyStyle": "Sedán",
+    "specs": [
+      [
+        "Año",
+        "2017"
+      ],
+      [
+        "Versión",
+        "SV"
+      ],
+      [
+        "Millaje",
+        "180.197 mi"
+      ],
+      [
+        "Exterior",
+        "Plateado"
+      ],
+      [
+        "Interior",
+        "Tela negra"
+      ]
+    ],
+    "description": "Nissan Sentra SV 2017, plateado y con interior de tela negra. La subasta reportó 180.197 millas; el millaje actual del tablero está por confirmar.",
+    "photos": [
+      {
+        "src": "/vehicles/nissan-sentra-sv-2017/portada.webp",
+        "caption": "Esta unidad · vista delantera"
+      },
+      {
+        "src": "/vehicles/nissan-sentra-sv-2017/trasera.webp",
+        "caption": "Esta unidad · vista trasera"
+      },
+      {
+        "src": "/vehicles/nissan-sentra-sv-2017/interior.webp",
+        "caption": "Esta unidad · interior"
+      },
+      {
+        "src": "/vehicles/nissan-sentra-sv-2017/asientos.webp",
+        "caption": "Esta unidad · asientos"
+      }
+    ],
+    "photoNotice": "Imágenes de presentación con fondo editado. Confirma la condición con fotos actuales."
+  },
+  {
+    "slug": "ford-edge-sel-awd-2017",
+    "title": "Ford Edge SEL AWD 2017",
+    "price": 650000,
+    "bodyStyle": "SUV",
+    "photoNotice": "Imágenes de presentación con fondo editado. Confirma la condición con fotos actuales.",
+    "specs": [
+      [
+        "Año",
+        "2017"
+      ],
+      [
+        "Versión",
+        "SEL AWD"
+      ],
+      [
+        "Millaje",
+        "85.717 mi"
+      ],
+      [
+        "Exterior",
+        "Azul"
+      ],
+      [
+        "Interior",
+        "Oscuro"
+      ],
+      [
+        "Tracción",
+        "Integral (AWD)"
+      ]
+    ],
+    "description": "Ford Edge SEL AWD 2017, azul con interior oscuro y tracción integral. El tablero mostraba 85.717 millas el 2 de diciembre de 2026.",
+    "photos": [
+      {
+        "src": "/vehicles/ford-edge-sel-awd-2017/portada.webp",
+        "caption": "Esta unidad · vista delantera con fondo industrial editado"
+      },
+      {
+        "src": "/vehicles/ford-edge-sel-awd-2017/interior.webp",
+        "caption": "Esta unidad · interior"
+      },
+      {
+        "src": "/vehicles/ford-edge-sel-awd-2017/motor.webp",
+        "caption": "Esta unidad · compartimento del motor"
+      }
+    ]
+  },
+  {
+    "slug": "volvo-xc90-2020",
+    "title": "Volvo XC90 T6 Momentum AWD 2020",
+    "price": null,
+    "bodyStyle": "SUV",
+    "referenceImage": true,
+    "photoNotice": "La portada es una tarjeta provisional, no una foto del vehículo. Fotos de esta unidad pendientes.",
+    "specs": [
+      [
+        "Año",
+        "2020"
+      ],
+      [
+        "Versión",
+        "T6 Momentum AWD"
+      ],
+      [
+        "Millaje",
+        "161.912 mi"
+      ],
+      [
+        "Exterior",
+        "Negro"
+      ],
+      [
+        "Tracción",
+        "Integral (AWD)"
+      ]
+    ],
+    "description": "Volvo XC90 T6 Momentum AWD 2020, negro. La subasta reportó 161.912 millas.",
+    "photos": [
+      {
+        "src": "/vehicles/volvo-xc90-2020/portada.webp",
+        "caption": "Tarjeta provisional · foto de esta unidad pendiente"
+      }
+    ]
+  },
+  {
+    "slug": "mercedes-benz-gla-250-4matic-2017",
+    "title": "Mercedes-Benz GLA 250 4MATIC 2017",
+    "price": null,
+    "bodyStyle": "SUV",
+    "referenceImage": true,
+    "photoNotice": "La portada es una tarjeta provisional, no una foto del vehículo. Fotos de esta unidad pendientes.",
+    "specs": [
+      [
+        "Año",
+        "2017"
+      ],
+      [
+        "Versión",
+        "GLA 250 4MATIC"
+      ],
+      [
+        "Millaje",
+        "100.852 mi"
+      ],
+      [
+        "Exterior",
+        "Gris"
+      ],
+      [
+        "Tracción",
+        "Integral (4MATIC)"
+      ]
+    ],
+    "description": "Mercedes-Benz GLA 250 4MATIC 2017, gris, con 100.852 millas reportadas.",
+    "photos": [
+      {
+        "src": "/vehicles/mercedes-benz-gla-250-4matic-2017/portada.webp",
+        "caption": "Tarjeta provisional · foto de esta unidad pendiente"
+      }
+    ]
+  },
+  {
+    "slug": "ford-explorer-2015",
+    "title": "Ford Explorer 2015",
+    "price": null,
+    "bodyStyle": "SUV",
+    "specs": [
+      [
+        "Año",
+        "2015"
+      ],
+      [
+        "Millaje",
+        "135.000 mi"
+      ]
+    ],
+    "description": "Ford Explorer 2015 con aproximadamente 135.000 millas reportadas.",
+    "photos": [
+      {
+        "src": "/vehicles/ford-explorer-2015/portada.webp",
+        "caption": "Fotografía original de esta unidad · exterior"
+      }
+    ],
+    "originalPhotos": true
+  },
 ];

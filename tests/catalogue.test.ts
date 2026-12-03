@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { vehicleCatalogue } from '../data/vehicle-catalogue.ts';
 import { defaultCatalogueFilters, filterCatalogue, readCatalogueFilters, vehicleBodyType } from '../lib/vehicles/catalogue.ts';
 
-test('catalogue includes the approved November vehicles and preserves previous vehicle order', () => {
-  assert.equal(vehicleCatalogue.length, 16);
+test('catalogue includes the approved November and December vehicles and preserves previous vehicle order', () => {
+  assert.equal(vehicleCatalogue.length, 21);
   assert.equal(vehicleCatalogue[0].slug,'mazda6-grand-touring-2016');
-  assert.deepEqual(vehicleCatalogue.filter(v=>!['toyota-c-hr-xle-2018','honda-civic-dx-vp-2010','nissan-versa-sr-2020','audi-a4-premium-2017','volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016'].includes(v.slug)).slice(1).map(v=>v.slug),['hyundai-elantra-eco-2018','ford-escape-se-2016','ford-edge-2021','ford-edge-titanium-2018','ford-explorer-xlt-2013','subaru-forester-2015','subaru-impreza-2016']);
+  assert.deepEqual(vehicleCatalogue.slice(0,16).filter(v=>!['toyota-c-hr-xle-2018','honda-civic-dx-vp-2010','nissan-versa-sr-2020','audi-a4-premium-2017','volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016'].includes(v.slug)).slice(1).map(v=>v.slug),['hyundai-elantra-eco-2018','ford-escape-se-2016','ford-edge-2021','ford-edge-titanium-2018','ford-explorer-xlt-2013','subaru-forester-2015','subaru-impreza-2016']);
   assert.deepEqual(filterCatalogue(vehicleCatalogue, defaultCatalogueFilters), vehicleCatalogue);
 });
 test('search is accent insensitive, case insensitive, and matches every word', () => {
@@ -25,9 +25,10 @@ test('sort uses cents and numerical years/mileage without mutating source', () =
   assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, sort: 'price-desc' })[0].price, 1290000);
   assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, sort: 'year-desc' })[0].slug, 'ford-edge-2021');
   assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, sort: 'mileage-asc' })[0].slug, 'ford-escape-se-2016');
+  const unknownSlugs=['volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016','toyota-c-hr-xle-2018','honda-civic-dx-vp-2010','nissan-sentra-sv-2017','volvo-xc90-2020','mercedes-benz-gla-250-4matic-2017','ford-explorer-2015'];
   const withUnknown=vehicleCatalogue.map(v=>v.slug==='volvo-s60-inscription-2019'?{...v,price:null}:v);
-  assert.deepEqual(filterCatalogue(withUnknown, { ...defaultCatalogueFilters, sort: 'price-desc' }).slice(-6).map(v=>v.slug), ['volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016','toyota-c-hr-xle-2018','honda-civic-dx-vp-2010']);
-  assert.deepEqual(filterCatalogue(withUnknown, { ...defaultCatalogueFilters, sort: 'price-asc' }).slice(-6).map(v=>v.slug), ['volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016','toyota-c-hr-xle-2018','honda-civic-dx-vp-2010']);
+  assert.deepEqual(filterCatalogue(withUnknown, { ...defaultCatalogueFilters, sort: 'price-desc' }).slice(-unknownSlugs.length).map(v=>v.slug), unknownSlugs);
+  assert.deepEqual(filterCatalogue(withUnknown, { ...defaultCatalogueFilters, sort: 'price-asc' }).slice(-unknownSlugs.length).map(v=>v.slug), unknownSlugs);
   assert.deepEqual(vehicleCatalogue.map(vehicle => vehicle.slug), order);
 });
 test('shared filter URLs validate sort and bound input length', () => {
@@ -44,8 +45,9 @@ test('body type classifies all approved listings and includes crossovers in SUV'
     'jeep-wrangler-2017', 'ford-escape-2014', 'mercedes-benz-gla-250-2016',
     'ford-escape-se-2016', 'ford-edge-2021', 'ford-edge-titanium-2018',
     'ford-explorer-xlt-2013', 'subaru-forester-2015', 'toyota-c-hr-xle-2018',
+    'ford-edge-sel-awd-2017', 'volvo-xc90-2020', 'mercedes-benz-gla-250-4matic-2017', 'ford-explorer-2015',
   ]);
-  assert.equal(byType('Sedán').length, 6);
+  assert.equal(byType('Sedán').length, 7);
   assert.ok(byType('sedan').includes('honda-civic-dx-vp-2010'));
   assert.deepEqual(byType('hatchback'), ['subaru-impreza-2016']);
   assert.equal(vehicleCatalogue.filter(v=>!vehicleBodyType(v)).length, 0);
@@ -56,10 +58,10 @@ test('body type composes with availability, make, search and canonical return UR
   const cars = vehicleCatalogue.map(v=>({...v,availability:v.slug==='ford-escape-2014'?'coming-soon' as const:'available' as const}));
   const params = new URLSearchParams('tipo=SUV&disponibilidad=available&marca=Ford&orden=year-desc&next=https://example.com');
   assert.deepEqual(filterCatalogue(cars,readCatalogueFilters(params)).map(v=>v.slug),[
-    'ford-edge-2021', 'ford-edge-titanium-2018', 'ford-escape-se-2016', 'ford-explorer-xlt-2013',
+    'ford-edge-2021', 'ford-edge-titanium-2018', 'ford-edge-sel-awd-2017', 'ford-escape-se-2016', 'ford-explorer-2015', 'ford-explorer-xlt-2013',
   ]);
   assert.equal(catalogueQuery(params),'marca=Ford&tipo=suv&disponibilidad=available&orden=year-desc');
-  assert.equal(filterCatalogue(cars,readCatalogueFilters(updateCatalogueParams(params,'buscar','Edge'))).length,2);
+  assert.equal(filterCatalogue(cars,readCatalogueFilters(updateCatalogueParams(params,'buscar','Edge'))).length,3);
   assert.equal(updateCatalogueParams(params,'tipo','').has('tipo'),false);
   assert.equal(readCatalogueFilters(new URLSearchParams('tipo=constructor')).bodyType,'');
   assert.equal(catalogueQuery(new URLSearchParams('tipo=//example.com')),'');

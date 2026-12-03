@@ -9,6 +9,12 @@ export const approvedInventorySlugs = [
  'jeep-wrangler-2017',
  'ford-escape-2014',
  'mercedes-benz-gla-250-2016',
+ // December 3: explicitly approved public inventory entries.
+ 'nissan-sentra-sv-2017',
+ 'ford-edge-sel-awd-2017',
+ 'volvo-xc90-2020',
+ 'mercedes-benz-gla-250-4matic-2017',
+ 'ford-explorer-2015',
 ] as const;
 const slugEntries:Publication[]=approvedInventorySlugs.map(slug=>({
  slug,inventorySlug:slug,enabled:true,
