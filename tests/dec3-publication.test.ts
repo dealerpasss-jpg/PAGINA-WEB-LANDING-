@@ -9,7 +9,7 @@ const listings = slugs.map(slug => vehicleCatalogue.find(v => v.slug === slug)!)
 const photoNames = [
   ['portada', 'trasera', 'interior', 'asientos'],
   ['portada', 'interior', 'motor'],
-  ['portada'], ['portada'], ['portada'],
+  ['portada'], ['portada', 'trasera', 'interior', 'asientos'], ['portada'],
 ];
 const manifest: Publication[] = listings.map(v => ({slug:v.slug, inventorySlug:v.slug, enabled:true, photoSources:v.photos.map(p => p.src)}));
 const inventory = slugs.map((slug, i) => ({
@@ -55,7 +55,11 @@ test('December public photo order, provenance and routes match approved assets',
     if(i<2) {
       assert.match(car.photoNotice??'',/fondo editado/);
       assert.ok(!car.originalPhotos && !car.referenceImage);
-    } else if(i<4) {
+    } else if(i===3) {
+      assert.ok(!car.referenceImage);
+      assert.match(car.photoNotice??'',/Imágenes de presentación/);
+      assert.doesNotMatch(route,/Fotos de esta unidad pendientes/);
+    } else if(i===2) {
       assert.ok(car.referenceImage);
       assert.match(car.photoNotice??'',/no una foto del vehículo/);
       assert.match(route,/no una foto del vehículo/);

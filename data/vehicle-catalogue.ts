@@ -951,8 +951,7 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     "title": "Mercedes-Benz GLA 250 4MATIC 2017",
     "price": null,
     "bodyStyle": "SUV",
-    "referenceImage": true,
-    "photoNotice": "La portada es una tarjeta provisional, no una foto del vehículo. Fotos de esta unidad pendientes.",
+    "photoNotice": "Imágenes de presentación de esta unidad. Verifica el estado actual en persona.",
     "specs": [
       [
         "Año",
@@ -979,7 +978,19 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     "photos": [
       {
         "src": "/vehicles/mercedes-benz-gla-250-4matic-2017/portada.webp",
-        "caption": "Tarjeta provisional · foto de esta unidad pendiente"
+        "caption": "Vista delantera"
+      },
+      {
+        "src": "/vehicles/mercedes-benz-gla-250-4matic-2017/trasera.webp",
+        "caption": "Vista trasera"
+      },
+      {
+        "src": "/vehicles/mercedes-benz-gla-250-4matic-2017/interior.webp",
+        "caption": "Interior delantero"
+      },
+      {
+        "src": "/vehicles/mercedes-benz-gla-250-4matic-2017/asientos.webp",
+        "caption": "Asientos traseros"
       }
     ]
   },
