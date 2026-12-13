@@ -8,10 +8,11 @@ const slugs=['nissan-versa-sr-2020','audi-a4-premium-2017','volvo-s60-inscriptio
 const cars=slugs.map(slug=>vehicleCatalogue.find(v=>v.slug===slug)!);
 const manifest:Publication[]=cars.map((v,i)=>({slug:v.slug,vehicleId:'private-'+i,enabled:true,photoSources:v.photos.map(p=>p.src),...(i===2?{previewPriceCents:1290000}:{})}));
 const rows=manifest.map((v,i)=>({id:v.vehicleId!,catalogue_slug:null,status:'purchased',asking_cents:[790000,1090000,null][i]}));
-test('three explicitly approved entries retain known mileage and label real reference photos with edited backgrounds',()=>{
+test('three explicitly approved entries retain known mileage and identify the actual Versa photo apart from edited model references',()=>{
  assert.deepEqual(cars.map(v=>v.specs.find(([key])=>key==='Millaje')?.[1]),['128.541 mi','107.203 mi','134.820 mi']);
  assert.deepEqual(cars.map(v=>v.price),[790000,1090000,1290000]);
- for(const car of cars){assert.ok(car.referenceImage);assert.equal(car.photos.length,1);assert.match(car.photoNotice!,/Foto de referencia con fondo de presentación editado/);assert.match(car.photos[0].caption,/fondo editado, no es esta unidad/);assert.ok(!car.specs.some(([key])=>['Título','Transmisión','Exterior'].includes(key)));assert.doesNotMatch(JSON.stringify(car),/VIN|purchase_cents|buyer fee|dealer fee|expenses|valuation|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f-]{23}/);}
+ assert.equal(cars[0].originalPhotos,true);assert.ok(!cars[0].referenceImage);assert.match(cars[0].photos[0].caption,/Fotografía original de esta unidad/);
+ for(const car of cars){assert.equal(car.photos.length,1);if(car!==cars[0]){assert.ok(car.referenceImage);assert.match(car.photoNotice!,/Foto de referencia con fondo de presentación editado/);assert.match(car.photos[0].caption,/fondo editado, no es esta unidad/);}assert.ok(!car.specs.some(([key])=>['Título','Transmisión','Exterior'].includes(key)));assert.doesNotMatch(JSON.stringify(car),/VIN|purchase_cents|buyer fee|dealer fee|expenses|valuation|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f-]{23}/);}
 });
 test('Volvo public preview price stays independent of private asking and cannot enable purchasing',()=>{
  for(const status of ['purchased','repairing','listed']){

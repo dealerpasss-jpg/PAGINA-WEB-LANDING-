@@ -34,8 +34,7 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     "title": "Nissan Versa SR 2020",
     "price": 790000,
     "bodyStyle": "Sedán",
-    "referenceImage": true,
-    "photoNotice": "Foto de referencia con fondo de presentación editado. Corresponde a otro ejemplar, no a esta unidad ni a su condición actual.",
+    "originalPhotos": true,
     "specs": [
       [
         "Año",
@@ -50,11 +49,11 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
         "128.541 mi"
       ]
     ],
-    "description": "Nissan Versa SR con millaje reportado de 128.541 millas. Consulta su disponibilidad actual en esta ficha. Precio de referencia provisional, sujeto a revisión de la condición real. El estado mecánico y la documentación están pendientes de confirmar; no se afirma título limpio. La foto de referencia corresponde a otro ejemplar del modelo, con fondo de presentación editado. No muestra esta unidad ni certifica su apariencia o equipamiento.",
+    "description": "Nissan Versa SR con millaje reportado de 128.541 millas. Consulta su disponibilidad actual en esta ficha. Precio de referencia provisional, sujeto a revisión de la condición real. El estado mecánico y la documentación están pendientes de confirmar; no se afirma título limpio. La portada muestra esta unidad en una fotografía proporcionada por el vendedor.",
     "photos": [
       {
-        "src": "/vehicles/nissan-versa-sr-2020/referencia-real.webp",
-        "caption": "Foto de referencia del modelo · fondo editado, no es esta unidad"
+        "src": "/vehicles/nissan-versa-sr-2020/portada-original-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista delantera"
       }
     ]
   },
@@ -753,7 +752,7 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
   "price": null,
   "bodyStyle": "Crossover",
   "originalPhotos": true,
-  "photoNotice": "Portada con fondo industrial editado. Fotografía original de esta unidad en la galería.",
+  "photoNotice": "Portada con la fotografía original de esta unidad. La segunda imagen tiene el fondo industrial editado.",
   "specs": [
     [
       "Año",
@@ -768,15 +767,15 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
       "130.763 mi"
     ]
   ],
-  "description": "Toyota C-HR XLE 2018 con 130.763 millas reportadas al momento de compra. Portada con fondo industrial editado a partir de la foto de esta unidad; la fotografía original se conserva en la galería. Precio de venta, documentación y disponibilidad para entrega pendientes de confirmar.",
+  "description": "Toyota C-HR XLE 2018 con 130.763 millas reportadas al momento de compra. La portada usa la fotografía original de esta unidad. La segunda imagen tiene el fondo industrial editado. Precio de venta, documentación y disponibilidad para entrega pendientes de confirmar.",
   "photos": [
-    {
-      "src": "/vehicles/toyota-c-hr-xle-2018/portada-industrial.webp",
-      "caption": "Esta unidad · fondo industrial editado"
-    },
     {
       "src": "/vehicles/toyota-c-hr-xle-2018/original.webp",
       "caption": "Fotografía original de esta unidad · vista delantera en diagonal"
+    },
+    {
+      "src": "/vehicles/toyota-c-hr-xle-2018/portada-industrial.webp",
+      "caption": "Esta unidad · fondo industrial editado"
     }
   ]
 },
@@ -1017,5 +1016,101 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
       }
     ],
     "originalPhotos": true
+  },
+  {
+    "slug": "kia-optima-lx-2016",
+    "title": "Kia Optima LX 2016",
+    "price": null,
+    "bodyStyle": "Sedán",
+    "originalPhotos": true,
+    "specs": [
+      [
+        "Año",
+        "2016"
+      ],
+      [
+        "Versión",
+        "LX"
+      ],
+      [
+        "Exterior",
+        "Blanco"
+      ],
+      [
+        "Millaje",
+        "Por confirmar"
+      ]
+    ],
+    "description": "Kia Optima LX 2016 blanco. La portada muestra esta unidad. Millaje y documentación por confirmar.",
+    "photos": [
+      {
+        "src": "/vehicles/kia-optima-lx-2016/portada-original-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista delantera"
+      }
+    ]
+  },
+  {
+    "slug": "nissan-versa-sv-2013",
+    "title": "Nissan Versa SV 2013",
+    "price": null,
+    "bodyStyle": "Sedán",
+    "originalPhotos": true,
+    "specs": [
+      [
+        "Año",
+        "2013"
+      ],
+      [
+        "Versión",
+        "SV"
+      ],
+      [
+        "Exterior",
+        "Plateado"
+      ],
+      [
+        "Millaje",
+        "Por confirmar"
+      ]
+    ],
+    "description": "Nissan Versa SV 2013 plateado. La portada muestra esta unidad. Millaje y documentación por confirmar.",
+    "photos": [
+      {
+        "src": "/vehicles/nissan-versa-sv-2013/portada-original-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista delantera"
+      }
+    ]
+  },
+  {
+    "slug": "ford-fusion-hybrid-2011",
+    "title": "Ford Fusion Hybrid 2011",
+    "price": null,
+    "bodyStyle": "Sedán",
+    "originalPhotos": true,
+    "specs": [
+      [
+        "Año",
+        "2011"
+      ],
+      [
+        "Versión",
+        "Hybrid"
+      ],
+      [
+        "Exterior",
+        "Rojo"
+      ],
+      [
+        "Millaje",
+        "Por confirmar"
+      ]
+    ],
+    "description": "Ford Fusion Hybrid 2011 rojo. La portada muestra esta unidad. Millaje y documentación por confirmar.",
+    "photos": [
+      {
+        "src": "/vehicles/ford-fusion-hybrid-2011/portada-original-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista delantera"
+      }
+    ]
   },
 ];

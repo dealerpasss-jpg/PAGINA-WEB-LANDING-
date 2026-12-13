@@ -15,6 +15,10 @@ export const approvedInventorySlugs = [
  'volvo-xc90-2020',
  'mercedes-benz-gla-250-4matic-2017',
  'ford-explorer-2015',
+ // December 13: owner-approved listings linked only by their public slugs.
+ 'kia-optima-lx-2016',
+ 'nissan-versa-sv-2013',
+ 'ford-fusion-hybrid-2011',
 ] as const;
 const slugEntries:Publication[]=approvedInventorySlugs.map(slug=>({
  slug,inventorySlug:slug,enabled:true,

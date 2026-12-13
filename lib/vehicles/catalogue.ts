@@ -66,7 +66,10 @@ export function filterCatalogue(vehicles: CatalogueVehicle[], filters: Catalogue
   if (filters.sort === 'price-asc') result.sort((a, b) => priceOrder(a,b,1));
   if (filters.sort === 'price-desc') result.sort((a, b) => priceOrder(a,b,-1));
   if (filters.sort === 'year-desc') result.sort((a, b) => number(b, 'Año') - number(a, 'Año'));
-  if (filters.sort === 'mileage-asc') result.sort((a, b) => number(a, 'Millaje') - number(b, 'Millaje'));
+  if (filters.sort === 'mileage-asc') {
+    const mileage = (v: CatalogueVehicle) => /\d/.test(vehicleSpec(v, 'Millaje')) ? number(v, 'Millaje') : Infinity;
+    result.sort((a, b) => mileage(a) - mileage(b));
+  }
   return result;
 }
 
