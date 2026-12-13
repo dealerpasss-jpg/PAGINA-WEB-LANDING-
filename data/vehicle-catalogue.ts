@@ -636,14 +636,6 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
       {
         "src": "/vehicles/subaru-forester-2015/trasera.webp",
         "caption": "Vista trasera"
-      },
-      {
-        "src": "/vehicles/subaru-forester-2015/interior.webp",
-        "caption": "Interior y asientos delanteros"
-      },
-      {
-        "src": "/vehicles/subaru-forester-2015/volante.webp",
-        "caption": "Volante y consola"
       }
     ]
   },
