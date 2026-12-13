@@ -19,6 +19,8 @@ export const approvedInventorySlugs = [
  'kia-optima-lx-2016',
  'nissan-versa-sv-2013',
  'ford-fusion-hybrid-2011',
+ 'volvo-xc90-t6-2017',
+ 'hyundai-elantra-gls-2013',
 ] as const;
 const slugEntries:Publication[]=approvedInventorySlugs.map(slug=>({
  slug,inventorySlug:slug,enabled:true,

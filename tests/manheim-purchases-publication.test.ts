@@ -16,6 +16,13 @@ test('three Manheim previews use verified years and mileage without invented pri
  assert.deepEqual(cars.map(v=>v.specs.find(([key])=>key==='Millaje')?.[1]),['155.965 mi','160.383 mi','108.119 mi']);
  assert.deepEqual(cars.map(v=>v.price),[null,null,null]);
  for(const car of cars){
+  if(car.slug===slugs[0]){
+   assert.ok(car.originalPhotos);assert.ok(!car.referenceImage);assert.equal(car.photos.length,1);
+   assert.match(car.photos[0].src,/portada-original-20261213\.webp$/);
+   assert.match(car.photos[0].caption,/Fotografía original de esta unidad/);
+   assert.match(car.description,/estado mecánico y la documentación están pendientes de confirmar/);
+   continue;
+  }
   assert.ok(!car.originalPhotos);assert.ok(car.referenceImage);assert.equal(car.photos.length,2);assert.equal(car.photos[0].src,'/vehicles/'+car.slug+'/portada.webp');assert.equal(car.photos[1].src,'/vehicles/'+car.slug+'/original.jpeg');assert.match(car.photos[1].caption,/fotografía original de esta unidad/);
   assert.match(car.photoNotice??'',/no (?:es )?esta unidad ni su condición actual/);
   if(car.slug==='ford-escape-2014'){
@@ -61,12 +68,12 @@ test('presentation covers are disclosed and preserve exact source originals as t
  assert.deepEqual(assets.map(v=>v.slug),slugs);
  for(const a of assets){
   const bytes=readFileSync(new URL('../public/vehicles/'+a.slug+'/'+a.file,import.meta.url));assert.equal(bytes.length,a.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),a.sha256);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.equal(a.width/a.height,4/3);assert.equal(a.backgroundEdited,true);assert.equal(a.referenceImage,true);assert.equal(a.originalFile,'original.jpeg');const credit=photoCredits['/vehicles/'+a.slug+'/'+a.file];assert.equal(credit.author,a.author);assert.equal(credit.sourceUrl,a.sourceUrl);assert.equal(credit.licenseUrl,a.licenseUrl);assert.match(credit.changes,/editado|recreada con IA/);
-  const car=cars.find(v=>v.slug===a.slug)!;assert.match(car.description,/fondo de presentación editado|Se adaptaron el fondo/);assert.match(car.description,/fotografía original de esta unidad está disponible/);assert.equal(car.photos[1].src,'/vehicles/'+a.slug+'/'+a.originalFile);
+  const car=cars.find(v=>v.slug===a.slug)!;if(car.slug===slugs[0])continue;assert.match(car.description,/fondo de presentación editado|Se adaptaron el fondo/);assert.match(car.description,/fotografía original de esta unidad está disponible/);assert.equal(car.photos[1].src,'/vehicles/'+a.slug+'/'+a.originalFile);
  }
 });
 
 test('temporary reference covers disclose unit differences and render source attribution',()=>{
  const car=cars[1];assert.match(car.description,/Titanium 2014 plateada/);assert.match(car.photoNotice??'',/otro ejemplar, no esta unidad ni su condición actual/);assert.match(car.description,/pueden diferir/);
- assert.match(cars[0].description,/Wrangler JK Unlimited 2018/);assert.match(cars[0].description,/techo, los rines, los estribos y la apariencia del parachoques/);assert.match(cars[2].description,/GLA 250 4MATIC 2015/);assert.match(cars[2].description,/fondo, el color, los rines y el techo/);
+ assert.doesNotMatch(cars[0].description,/recreada con IA|otro Wrangler/);assert.equal(cars[0].photoNotice,undefined);assert.match(cars[2].description,/GLA 250 4MATIC 2015/);assert.match(cars[2].description,/fondo, el color, los rines y el techo/);
  const gallery=readFileSync(new URL('../components/VehicleGallery.tsx',import.meta.url),'utf8');assert.match(gallery,/href=\{credit.sourceUrl\}/);assert.match(gallery,/href=\{credit.licenseUrl\}/);assert.equal((gallery.match(/<PhotoAttribution src=\{photo.src\}/g)||[]).length,2);
 });

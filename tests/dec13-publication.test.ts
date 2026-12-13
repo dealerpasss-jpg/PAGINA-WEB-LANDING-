@@ -9,10 +9,10 @@ const slugs = ['kia-optima-lx-2016','nissan-versa-sv-2013','ford-fusion-hybrid-2
 const cars = slugs.map(slug=>vehicleCatalogue.find(v=>v.slug===slug)!);
 
 test('new owner-approved catalog entries are original-photo previews without invented prices or mileage',()=>{
-  assert.deepEqual(vehicleCatalogue.slice(-3).map(v=>v.slug),slugs);
+  assert.deepEqual(vehicleCatalogue.slice(21,24).map(v=>v.slug),slugs);
   assert.deepEqual(cars.map(v=>v.specs.find(([k])=>k==='Millaje')?.[1]),['Por confirmar','Por confirmar','Por confirmar']);
   assert.deepEqual(cars.map(v=>v.price),[null,null,null]);
-  assert.deepEqual(filterCatalogue(vehicleCatalogue,{...defaultCatalogueFilters,sort:'mileage-asc'}).slice(-3).map(v=>v.slug),slugs);
+  assert.deepEqual(filterCatalogue(vehicleCatalogue,{...defaultCatalogueFilters,sort:'mileage-asc'}).slice(-5).map(v=>v.slug),[...slugs,'volvo-xc90-t6-2017','hyundai-elantra-gls-2013']);
   const manifest:Publication[]=cars.map(v=>({slug:v.slug,inventorySlug:v.slug,enabled:true,photoSources:v.photos.map(p=>p.src)}));
   const rows=slugs.map((slug,i)=>({id:'private-fixture-'+i,catalogue_slug:slug,status:'purchased',asking_cents:null}));
   const projected=projectCatalogue(cars,manifest,rows);
