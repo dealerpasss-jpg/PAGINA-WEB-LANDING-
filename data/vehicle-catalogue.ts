@@ -1263,8 +1263,6 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     "title": "Kia Optima EX 2014",
     "price": null,
     "bodyStyle": "Sedán",
-    "referenceImage": true,
-    "photoNotice": "Imagen de referencia; no corresponde a esta unidad. Fotos reales pendientes.",
     "specs": [
       [
         "Año",
@@ -1279,13 +1277,27 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
         "Gris"
       ]
     ],
-    "description": "Kia Optima EX 2014. Adelanto de inventario; las fotos de esta unidad se publicarán cuando estén disponibles.",
+    "description": "Kia Optima EX 2014 gris. Las fotos muestran esta unidad. Su ficha se mantiene como adelanto; todavía no está disponible para comprar.",
     "photos": [
       {
-        "src": "/vehicles/kia-optima-ex-2014/referencia-wikimedia.webp",
-        "caption": "Imagen de referencia. No es la unidad de DealerPass."
+        "src": "/vehicles/kia-optima-ex-2014/galeria-unidad-01-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista delantera"
+      },
+      {
+        "src": "/vehicles/kia-optima-ex-2014/galeria-unidad-02-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista lateral"
+      },
+      {
+        "src": "/vehicles/kia-optima-ex-2014/galeria-unidad-03-20261213.webp",
+        "caption": "Fotografía original de esta unidad · cabina"
+      },
+      {
+        "src": "/vehicles/kia-optima-ex-2014/galeria-unidad-04-20261213.webp",
+        "caption": "Fotografía original de esta unidad · asientos traseros"
       }
-    ]
+    ],
+    "originalPhotos": true
+
   },
   {
     "slug": "nissan-versa-sv-2016",

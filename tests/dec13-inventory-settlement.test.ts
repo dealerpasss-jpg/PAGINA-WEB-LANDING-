@@ -29,7 +29,7 @@ test('a reviewed available listing can take price inquiries without offering a m
  assert.equal(projectCatalogue(vehicleCatalogue,[release],[{...row,status:'repairing'}])[0].availability,'coming-soon');
 });
 test('all new reference-image vehicles are marked and licensed with public paths',()=>{
- const refs=['honda-civic-dx-vp-2010','volvo-s60-t5-2013','kia-optima-ex-2014','nissan-versa-sv-2016','volvo-xc90-2020'];
+ const refs=['honda-civic-dx-vp-2010','volvo-s60-t5-2013','nissan-versa-sv-2016','volvo-xc90-2020'];
  const cards=refs.map(slug=>vehicleCatalogue.find(v=>v.slug===slug)!);
  for(const c of cards){
   assert.equal(c.referenceImage,true);assert.match(c.photoNotice??'',/no corresponde a esta unidad/i);
@@ -48,4 +48,18 @@ test('the storefront puts available cars first and sold cars last',()=>{
  const [a,b,c,d]=vehicleCatalogue;
  const cars=[{...a,availability:'sold' as const},{...b,availability:'unverified' as const},{...c,availability:'available' as const},{...d,availability:'coming-soon' as const}];
  assert.deepEqual(filterCatalogue(cars,defaultCatalogueFilters).map(v=>v.slug),[c.slug,d.slug,b.slug,a.slug]);
+});
+
+test('the archived gray Optima photos replace the preview image without changing availability',()=>{
+ const a=vehicleCatalogue.find(v=>v.slug==='kia-optima-ex-2014')!;
+ assert.ok(a.originalPhotos&&!a.referenceImage);
+ assert.equal(a.photos.length,4);
+ for(const f of a.photos){
+  assert.match(f.src,/galeria-unidad/);
+  const bits=readFileSync('public'+f.src);
+  assert.ok(!bits.includes(Buffer.from('EXIF'))&&!bits.includes(Buffer.from('XMP ')));
+ }
+ const [projected]=projectCatalogue([a],[{slug:a.slug,inventorySlug:a.slug,enabled:true,photoSources:a.photos.map(f=>f.src),reviewedState:'coming-soon'}],null);
+ assert.equal(projected.availability,'coming-soon');
+ assert.equal(projected.price,null);
 });
