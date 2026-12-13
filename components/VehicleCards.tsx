@@ -13,6 +13,7 @@ import styles from '@/app/vehiculos/vehicles.module.css';
 export function VehicleCard({vehicle,priority=false,search=''}:{vehicle:CatalogueVehicle;priority?:boolean;search?:string}) {
   const href = `/vehiculos/${vehicle.slug}${search ? `?${search}` : ""}`;
   const comingSoon=vehicle.availability==='coming-soon';
+  const pendingPhotos=vehicle.photos[0].src.endsWith('/fotos-en-preparacion.svg');
   return <article className={styles.card} data-availability={vehicle.availability??'unverified'}>
         {comingSoon&&<div className={styles.launchHeader}>
           <div><span>ADELANTO DEALERPASS</span><strong>Próximamente.</strong></div>
@@ -21,7 +22,7 @@ export function VehicleCard({vehicle,priority=false,search=''}:{vehicle:Catalogu
         <Link href={href} prefetch={false} className={`${styles.cover}${vehicle.photoNotice ? ' '+styles.provisionalCover : ''}`} aria-label={`Ver fotos y detalles de ${vehicle.title}`}>
           <Image src={vehicle.photos[0].src} alt={`${vehicle.title}: ${vehicle.photos[0].caption}`} width={1448} height={1086} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" priority={priority} />
           {vehicle.referenceImage&&<span className={styles.referenceBadge}>Imagen de referencia</span>}
-          <span className={styles.photoBadge}>{vehicle.photos.length} {vehicle.photos.length===1?'foto':'fotos'} <ArrowIcon direction="up-right" /></span>
+          {!pendingPhotos&&<span className={styles.photoBadge}>{vehicle.photos.length} {vehicle.photos.length===1?'foto':'fotos'} <ArrowIcon direction="up-right" /></span>}
         </Link>
         <div className={styles.cardBody}>{comingSoon?<p className={styles.launchAvailability}>No disponible para compra todavía.</p>:<CatalogueAvailability status={vehicle.availability}/>}
           <span className={styles.eyebrow}>{['Año', 'Combustible'].map(key => vehicleSpec(vehicle, key)).filter(Boolean).join(' · ')}</span>

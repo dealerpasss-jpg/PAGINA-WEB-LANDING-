@@ -3,7 +3,7 @@ import { cache } from 'react';
 import { connection } from 'next/server';
 import type { Metadata } from 'next';
 import { database } from '@/lib/academy/server';
-import { vehicleCatalogue } from '@/data/vehicle-catalogue';
+import { presentedVehicleCatalogue as vehicleCatalogue } from '@/data/vehicle-presentation';
 import { publicationManifest } from './publication-registry';
 import { projectCatalogue, availabilityCopy, publicPrice, type PublicInventoryRow } from './publication';
 
@@ -31,5 +31,5 @@ export const readPublicCatalogue=cache(async()=>{await connection();return loadP
 export async function publicVehicleMetadata(slug:string,description:string):Promise<Metadata> {
  const vehicle=(await readPublicCatalogue()).find(v=>v.slug===slug);
  if(!vehicle)return {title:'Vehículo no publicado | DealerPass',robots:{index:false,follow:true}};
- return {title:`${vehicle.title} · ${publicPrice(vehicle)} | DealerPass`,description:`${description} ${availabilityCopy[vehicle.availability??'unverified'].label}.`,openGraph:{images:vehicle.photos.slice(0,1).map(p=>'https://dealerpasss.com'+p.src)}};
+ return {title:`${vehicle.title} · ${publicPrice(vehicle)} | DealerPass`,description:`${vehicle.photoNotice?.includes('de presentación') ? vehicle.description : description} ${availabilityCopy[vehicle.availability??'unverified'].label}.`,openGraph:{images:vehicle.photos.slice(0,1).map(p=>'https://dealerpasss.com'+p.src)}};
 }

@@ -11,7 +11,7 @@ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.Comm
 function harness(result:{data:unknown;error:unknown}, selectedManifest:publication.Publication[]=manifest){
  const calls:unknown[][]=[];
  const query={select:(v:string)=>{calls.push(['select',v]);return query;},in:(key:string,values:string[])=>{calls.push(['in',key,values]);return query;},limit:(v:number)=>{calls.push(['limit',v]);return query;},abortSignal:async(signal:AbortSignal)=>{assert.ok(signal instanceof AbortSignal);return result;}};
- const imports:Record<string,unknown>={'server-only':{},react:{cache:(f:unknown)=>f},'next/server':{connection:async()=>calls.push(['connection'])},'@/lib/academy/server':{database:()=>({from:(name:string)=>{calls.push(['from',name]);return query;}})},'@/data/vehicle-catalogue':{vehicleCatalogue},'./publication-registry':{publicationManifest:selectedManifest},'./publication':publication};
+ const imports:Record<string,unknown>={'server-only':{},react:{cache:(f:unknown)=>f},'next/server':{connection:async()=>calls.push(['connection'])},'@/lib/academy/server':{database:()=>({from:(name:string)=>{calls.push(['from',name]);return query;}})},'@/data/vehicle-presentation':{presentedVehicleCatalogue:vehicleCatalogue},'./publication-registry':{publicationManifest:selectedManifest},'./publication':publication};
  const module={exports:{} as any};new Function('require','module','exports',code)((key:string)=>{assert.ok(key in imports,key);return imports[key];},module,module.exports);
  return {calls,...module.exports};
 }

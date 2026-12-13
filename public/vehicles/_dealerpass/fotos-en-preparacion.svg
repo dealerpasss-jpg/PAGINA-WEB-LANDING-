@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1448 1086" width="1448" height="1086" role="img" aria-labelledby="title">
+<title id="title">DealerPass. Fotos de presentación en preparación.</title>
+<defs>
+<linearGradient id="base" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#232320"/><stop offset="1" stop-color="#121314"/></linearGradient>
+<pattern id="pattern" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M 52 0 L 0 0 0 52" fill="none" stroke="#a5a096" opacity=".10"/></pattern>
+</defs>
+<rect width="1448" height="1086" fill="url(#base)"/>
+<rect width="1448" height="1086" fill="url(#pattern)"/>
+<rect x="38" y="38" width="1372" height="1010" rx="42" fill="none" stroke="#77736b" opacity=".45" stroke-width="2"/>
+<rect x="472" y="296" width="504" height="504" rx="252" fill="#f44e14" opacity=".06"/>
+<circle cx="724" cy="494" r="110" fill="#242421" stroke="#686256" stroke-width="2"/>
+<path d="M662 468h30l12-16h40l12 16h30c7 0 12 5 12 12v53c0 7-5 12-12 12H662c-7 0-12-5-12-12v-53c0-7 5-12 12-12Z" fill="none" stroke="#ff6a35" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="724" cy="507" r="21" fill="none" stroke="#ff6a35" stroke-width="5"/>
+<text x="724" y="670" text-anchor="middle" fill="#faf9f6" font-family="Arial, Helvetica, sans-serif" font-size="61" font-weight="700">Fotos en preparación</text>
+<text x="724" y="730" text-anchor="middle" fill="#fba489" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="8">DEALERPASS · INVENTARIO</text>
+</svg>

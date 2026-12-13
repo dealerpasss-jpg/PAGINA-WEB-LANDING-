@@ -1,5 +1,5 @@
 import 'server-only';
-import { vehicleCatalogue } from '@/data/vehicle-catalogue';
+import { presentedVehicleCatalogue as vehicleCatalogue } from '@/data/vehicle-presentation';
 import { publicationManifest as legacyManifest } from './publication-manifest';
 import type { Publication } from './publication';
 
@@ -61,6 +61,7 @@ const ownerPublicAsk: Partial<Record<string, number>> = {
 export const publicationManifest:readonly Publication[]=vehicleCatalogue.flatMap(vehicle=>
  [...legacyManifest,...slugEntries].filter(entry=>entry.slug===vehicle.slug).map(entry=>({
   ...entry, reviewedState:reviewedState[entry.slug], ownerPublicAsk:ownerPublicAsk[entry.slug],
+  photoSources:vehicle.photos.map(photo=>photo.src),
  }))
 );
 
