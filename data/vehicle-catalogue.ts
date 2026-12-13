@@ -1,4 +1,4 @@
-export type CatalogueVehicle = {slug:string;title:string;price:number|null;availability?:'available'|'coming-soon'|'sold'|'unverified';specs:string[][];description:string;bodyStyle?:string;photoNotice?:string;originalPhotos?:boolean;referenceImage?:boolean;photos:{src:string;caption:string}[]};
+export type CatalogueVehicle = {slug:string;title:string;price:number|null;priceOnRequest?:true;availability?:'available'|'coming-soon'|'sold'|'unverified';specs:string[][];description:string;bodyStyle?:string;photoNotice?:string;originalPhotos?:boolean;referenceImage?:boolean;photos:{src:string;caption:string}[]};
 export const vehicleCatalogue: CatalogueVehicle[] = [
   {
     slug: 'mazda6-grand-touring-2016',
@@ -144,8 +144,6 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     "title": "Ford Escape 2014",
     "price": null,
     "bodyStyle": "SUV",
-    "referenceImage": true,
-    "photoNotice": "Portada de referencia con fondo editado: es otro ejemplar, no esta unidad ni su condición actual. Foto original en la galería.",
     "specs": [
       [
         "Año",
@@ -156,17 +154,15 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
         "160.383 mi"
       ]
     ],
-    "description": "Ford Escape 2014, con millaje reportado de 160.383 millas. La portada es una imagen de referencia de otro ejemplar con fondo de presentación editado. La referencia muestra una Escape Titanium 2014 plateada; la versión y el equipamiento pueden diferir de esta unidad. La fotografía original de esta unidad está disponible en la galería. El estado mecánico y la documentación están pendientes de confirmar. Consulta la disponibilidad actual en esta ficha.",
+    "description": "Ford Escape 2014. La foto muestra esta unidad. Consulta su disponibilidad en esta ficha.",
     "photos": [
-      {
-        "src": "/vehicles/ford-escape-2014/portada.webp",
-        "caption": "Referencia del modelo · fondo editado, no es esta unidad"
-      },
       {
         "src": "/vehicles/ford-escape-2014/original.jpeg",
         "caption": "Vista delantera en diagonal · fotografía original de esta unidad"
       }
-    ]
+    ],
+    "originalPhotos": true
+
   },
   {
     "slug": "mercedes-benz-gla-250-2016",
@@ -187,19 +183,15 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
         "108.119 mi"
       ]
     ],
-    "description": "Mercedes-Benz GLA 250 2016, con millaje reportado de 108.119 millas. La portada es una visualización de referencia recreada con IA a partir de otro GLA 250 4MATIC 2015 de la misma generación. Se adaptaron el fondo, el color, los rines y el techo; el año, la tracción y el equipamiento del ejemplar usado como base pueden diferir de esta unidad. La fotografía original de esta unidad está disponible en la galería. El estado mecánico y la documentación están pendientes de confirmar. Consulta la disponibilidad actual en esta ficha.",
+    "description": "Mercedes-Benz GLA 250 2016. La foto muestra esta unidad. Consulta su disponibilidad en esta ficha.",
     "photos": [
-      {
-        "src": "/vehicles/mercedes-benz-gla-250-2016/portada.webp",
-        "caption": "Referencia recreada con IA · otro ejemplar, no esta unidad"
-      },
       {
         "src": "/vehicles/mercedes-benz-gla-250-2016/original.jpeg",
         "caption": "Vista delantera en diagonal · fotografía original de esta unidad"
       }
     ],
-    "referenceImage": true,
-    "photoNotice": "Portada de referencia recreada con IA, basada en otro ejemplar: no es esta unidad ni su condición actual. Foto original en la galería."
+    "originalPhotos": true
+
   },
   {
     "slug": "ford-escape-se-2016",
@@ -641,6 +633,7 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
   },
   {
     "slug": "subaru-impreza-2016",
+    "bodyStyle": "Hatchback",
     "title": "Subaru Impreza 2016",
     "price": 500000,
     "specs": [
@@ -766,38 +759,39 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     }
   ]
 },
-{
-  "slug": "honda-civic-dx-vp-2010",
-  "title": "Honda Civic DX-VP 2010",
-  "price": null,
-  "bodyStyle": "Sedán",
-  "referenceImage": true,
-  "photoNotice": "Foto de referencia de un Civic LX con fondo industrial editado. No corresponde a la unidad DX-VP en inventario.",
-  "specs": [
-    [
-      "Año",
-      "2010"
+  {
+    "slug": "honda-civic-dx-vp-2010",
+    "title": "Honda Civic DX-VP 2010",
+    "price": null,
+    "bodyStyle": "Sedán",
+    "referenceImage": true,
+    "photoNotice": "Imagen de referencia; no corresponde a esta unidad. Fotos reales pendientes.",
+    "specs": [
+      [
+        "Año",
+        "2010"
+      ],
+      [
+        "Versión",
+        "DX-VP"
+      ],
+      [
+        "Millaje",
+        "146.093 mi"
+      ],
+      [
+        "Exterior",
+        "Gris"
+      ]
     ],
-    [
-      "Versión",
-      "DX-VP"
-    ],
-    [
-      "Millaje",
-      "146.093 mi"
-    ],
-    [
-      "Exterior",
-      "Gris"
+    "description": "Honda Civic DX-VP 2010. Adelanto de inventario; las fotos de esta unidad se publicarán cuando estén disponibles.",
+    "photos": [
+      {
+        "src": "/vehicles/honda-civic-dx-vp-2010/referencia-wikimedia.webp",
+        "caption": "Imagen de referencia. No es la unidad de DealerPass."
+      }
     ]
-  ],
-  "description": "Honda Civic sedán DX-VP 2010, con 146.093 millas reportadas al momento de compra. Precio de venta, estado mecánico y documentación pendientes de confirmar. La fotografía, con fondo industrial editado, muestra otro Civic LX: no representa esta unidad DX-VP, su condición, color exacto ni equipamiento. Fotos reales pendientes.",
-  "photos": [
-    {
-      "src": "/vehicles/honda-civic-dx-vp-2010/portada-industrial.webp",
-      "caption": "Referencia de otro Civic LX 2010 · fondo industrial editado, no es la unidad DX-VP en inventario"
-    }
-  ]
+
 },
   {
     "slug": "nissan-sentra-sv-2017",
@@ -852,7 +846,6 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     "title": "Ford Edge SEL AWD 2017",
     "price": 650000,
     "bodyStyle": "SUV",
-    "photoNotice": "Imágenes de presentación con fondo editado. Confirma la condición con fotos actuales.",
     "specs": [
       [
         "Año",
@@ -879,21 +872,27 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
         "Integral (AWD)"
       ]
     ],
-    "description": "Ford Edge SEL AWD 2017, azul con interior oscuro y tracción integral. El tablero mostraba 85.717 millas el 2 de diciembre de 2026.",
+    "description": "Ford Edge SEL AWD 2017 azul. El tablero mostraba 85.717 millas el 2 de diciembre. La galería muestra esta unidad.",
     "photos": [
       {
-        "src": "/vehicles/ford-edge-sel-awd-2017/portada.webp",
-        "caption": "Esta unidad · vista delantera con fondo industrial editado"
+        "src": "/vehicles/ford-edge-sel-awd-2017/galeria-unidad-01-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista delantera"
       },
       {
-        "src": "/vehicles/ford-edge-sel-awd-2017/interior.webp",
-        "caption": "Esta unidad · interior"
+        "src": "/vehicles/ford-edge-sel-awd-2017/galeria-unidad-02-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista lateral"
       },
       {
-        "src": "/vehicles/ford-edge-sel-awd-2017/motor.webp",
-        "caption": "Esta unidad · compartimento del motor"
+        "src": "/vehicles/ford-edge-sel-awd-2017/galeria-unidad-03-20261213.webp",
+        "caption": "Fotografía original de esta unidad · cabina y controles"
+      },
+      {
+        "src": "/vehicles/ford-edge-sel-awd-2017/galeria-unidad-04-20261213.webp",
+        "caption": "Fotografía original de esta unidad · asientos traseros"
       }
-    ]
+    ],
+    "originalPhotos": true
+
   },
   {
     "slug": "volvo-xc90-2020",
@@ -901,7 +900,7 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     "price": null,
     "bodyStyle": "SUV",
     "referenceImage": true,
-    "photoNotice": "La portada es una tarjeta provisional, no una foto del vehículo. Fotos de esta unidad pendientes.",
+    "photoNotice": "Imagen de referencia; no corresponde a esta unidad. Fotos reales pendientes.",
     "specs": [
       [
         "Año",
@@ -927,10 +926,11 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
     "description": "Volvo XC90 T6 Momentum AWD 2020, negro. La subasta reportó 161.912 millas.",
     "photos": [
       {
-        "src": "/vehicles/volvo-xc90-2020/portada.webp",
-        "caption": "Tarjeta provisional · foto de esta unidad pendiente"
+        "src": "/vehicles/volvo-xc90-2020/referencia-wikimedia.webp",
+        "caption": "Imagen de referencia. No es la unidad de DealerPass."
       }
     ]
+
   },
   {
     "slug": "mercedes-benz-gla-250-4matic-2017",
@@ -1025,16 +1025,29 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
       ],
       [
         "Millaje",
-        "Por confirmar"
+        "108.588 mi"
       ]
     ],
-    "description": "Kia Optima LX 2016 blanco. La portada muestra esta unidad. Millaje y documentación por confirmar.",
+    "description": "Kia Optima LX 2016. Las fotografías muestran la unidad del inventario. Confirma el millaje actual y la documentación antes de comprar.",
     "photos": [
       {
-        "src": "/vehicles/kia-optima-lx-2016/portada-original-20261213.webp",
+        "src": "/vehicles/kia-optima-lx-2016/galeria-unidad-01-20261213.webp",
         "caption": "Fotografía original de esta unidad · vista delantera"
+      },
+      {
+        "src": "/vehicles/kia-optima-lx-2016/galeria-unidad-02-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista lateral"
+      },
+      {
+        "src": "/vehicles/kia-optima-lx-2016/galeria-unidad-03-20261213.webp",
+        "caption": "Fotografía original de esta unidad · cabina y controles"
+      },
+      {
+        "src": "/vehicles/kia-optima-lx-2016/galeria-unidad-04-20261213.webp",
+        "caption": "Fotografía original de esta unidad · asientos traseros"
       }
     ]
+
   },
   {
     "slug": "nissan-versa-sv-2013",
@@ -1057,16 +1070,29 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
       ],
       [
         "Millaje",
-        "Por confirmar"
+        "150.119 mi"
       ]
     ],
-    "description": "Nissan Versa SV 2013 plateado. La portada muestra esta unidad. Millaje y documentación por confirmar.",
+    "description": "Nissan Versa SV 2013. Las fotografías muestran la unidad del inventario. Confirma el millaje actual y la documentación antes de comprar.",
     "photos": [
       {
-        "src": "/vehicles/nissan-versa-sv-2013/portada-original-20261213.webp",
+        "src": "/vehicles/nissan-versa-sv-2013/galeria-unidad-01-20261213.webp",
         "caption": "Fotografía original de esta unidad · vista delantera"
+      },
+      {
+        "src": "/vehicles/nissan-versa-sv-2013/galeria-unidad-02-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista lateral"
+      },
+      {
+        "src": "/vehicles/nissan-versa-sv-2013/galeria-unidad-03-20261213.webp",
+        "caption": "Fotografía original de esta unidad · cabina y controles"
+      },
+      {
+        "src": "/vehicles/nissan-versa-sv-2013/galeria-unidad-04-20261213.webp",
+        "caption": "Fotografía original de esta unidad · tablero"
       }
     ]
+
   },
   {
     "slug": "ford-fusion-hybrid-2011",
@@ -1089,16 +1115,29 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
       ],
       [
         "Millaje",
-        "Por confirmar"
+        "133.336 mi"
       ]
     ],
-    "description": "Ford Fusion Hybrid 2011 rojo. La portada muestra esta unidad. Millaje y documentación por confirmar.",
+    "description": "Ford Fusion Hybrid 2011. Las fotografías muestran la unidad del inventario. Confirma el millaje actual y la documentación antes de comprar.",
     "photos": [
       {
-        "src": "/vehicles/ford-fusion-hybrid-2011/portada-original-20261213.webp",
+        "src": "/vehicles/ford-fusion-hybrid-2011/galeria-unidad-01-20261213.webp",
         "caption": "Fotografía original de esta unidad · vista delantera"
+      },
+      {
+        "src": "/vehicles/ford-fusion-hybrid-2011/galeria-unidad-02-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista lateral"
+      },
+      {
+        "src": "/vehicles/ford-fusion-hybrid-2011/galeria-unidad-03-20261213.webp",
+        "caption": "Fotografía original de esta unidad · cabina y controles"
+      },
+      {
+        "src": "/vehicles/ford-fusion-hybrid-2011/galeria-unidad-04-20261213.webp",
+        "caption": "Fotografía original de esta unidad · asientos traseros"
       }
     ]
+
   },
   {
     "slug": "volvo-xc90-t6-2017",
@@ -1121,16 +1160,29 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
       ],
       [
         "Millaje",
-        "Por confirmar"
+        "Aprox. 142.000 mi"
       ]
     ],
-    "description": "Volvo XC90 T6 2017 blanco. La foto lateral muestra esta unidad. Millaje y documentación por confirmar.",
+    "description": "Volvo XC90 T6 2017. Las fotografías muestran la unidad del inventario. Confirma el millaje actual y la documentación antes de comprar.",
     "photos": [
       {
-        "src": "/vehicles/volvo-xc90-t6-2017/portada-original-20261213.webp",
+        "src": "/vehicles/volvo-xc90-t6-2017/galeria-unidad-01-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista delantera"
+      },
+      {
+        "src": "/vehicles/volvo-xc90-t6-2017/galeria-unidad-02-20261213.webp",
         "caption": "Fotografía original de esta unidad · vista lateral"
+      },
+      {
+        "src": "/vehicles/volvo-xc90-t6-2017/galeria-unidad-04-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista frontal"
+      },
+      {
+        "src": "/vehicles/volvo-xc90-t6-2017/galeria-unidad-03-20261213.webp",
+        "caption": "Fotografía original de esta unidad · baúl"
       }
     ]
+
   },
   {
     "slug": "hyundai-elantra-gls-2013",
@@ -1153,14 +1205,114 @@ export const vehicleCatalogue: CatalogueVehicle[] = [
       ],
       [
         "Millaje",
-        "Por confirmar"
+        "154.125 mi"
       ]
     ],
-    "description": "Hyundai Elantra GLS 2013 plateado. La foto lateral muestra esta unidad. Millaje, estado mecánico y documentación por confirmar.",
+    "description": "Hyundai Elantra GLS 2013. Las fotografías muestran la unidad del inventario. Confirma el millaje actual y la documentación antes de comprar.",
     "photos": [
       {
-        "src": "/vehicles/hyundai-elantra-gls-2013/portada-original-20261213.webp",
+        "src": "/vehicles/hyundai-elantra-gls-2013/galeria-unidad-01-20261213.webp",
+        "caption": "Fotografía original de esta unidad · vista delantera"
+      },
+      {
+        "src": "/vehicles/hyundai-elantra-gls-2013/galeria-unidad-02-20261213.webp",
         "caption": "Fotografía original de esta unidad · vista lateral"
+      },
+      {
+        "src": "/vehicles/hyundai-elantra-gls-2013/galeria-unidad-03-20261213.webp",
+        "caption": "Fotografía original de esta unidad · cabina y controles"
+      },
+      {
+        "src": "/vehicles/hyundai-elantra-gls-2013/galeria-unidad-04-20261213.webp",
+        "caption": "Fotografía original de esta unidad · asientos traseros"
+      }
+    ]
+
+  },
+  {
+    "slug": "volvo-s60-t5-2013",
+    "title": "Volvo S60 T5 2013",
+    "price": null,
+    "bodyStyle": "Sedán",
+    "referenceImage": true,
+    "photoNotice": "Imagen de referencia; no corresponde a esta unidad. Fotos reales pendientes.",
+    "specs": [
+      [
+        "Año",
+        "2013"
+      ],
+      [
+        "Millaje",
+        "130.128 mi en subasta"
+      ],
+      [
+        "Exterior",
+        "Blanco"
+      ]
+    ],
+    "description": "Volvo S60 T5 2013. Adelanto de inventario; las fotos de esta unidad se publicarán cuando estén disponibles.",
+    "photos": [
+      {
+        "src": "/vehicles/volvo-s60-t5-2013/referencia-wikimedia.webp",
+        "caption": "Imagen de referencia. No es la unidad de DealerPass."
+      }
+    ]
+  },
+  {
+    "slug": "kia-optima-ex-2014",
+    "title": "Kia Optima EX 2014",
+    "price": null,
+    "bodyStyle": "Sedán",
+    "referenceImage": true,
+    "photoNotice": "Imagen de referencia; no corresponde a esta unidad. Fotos reales pendientes.",
+    "specs": [
+      [
+        "Año",
+        "2014"
+      ],
+      [
+        "Millaje",
+        "129.648 mi en subasta"
+      ],
+      [
+        "Exterior",
+        "Gris"
+      ]
+    ],
+    "description": "Kia Optima EX 2014. Adelanto de inventario; las fotos de esta unidad se publicarán cuando estén disponibles.",
+    "photos": [
+      {
+        "src": "/vehicles/kia-optima-ex-2014/referencia-wikimedia.webp",
+        "caption": "Imagen de referencia. No es la unidad de DealerPass."
+      }
+    ]
+  },
+  {
+    "slug": "nissan-versa-sv-2016",
+    "title": "Nissan Versa SV 2016",
+    "price": null,
+    "bodyStyle": "Sedán",
+    "referenceImage": true,
+    "photoNotice": "Imagen de referencia; no corresponde a esta unidad. Fotos reales pendientes.",
+    "specs": [
+      [
+        "Año",
+        "2016"
+      ],
+      [
+        "Millaje",
+        "146.936 mi"
+      ],
+      [
+        "Exterior",
+        "Plateado"
+      ]
+    ],
+    "description": "Nissan Versa SV 2016. Adelanto de inventario; las fotos de esta unidad se publicarán cuando estén disponibles.",
+    "photos": [
+      {
+        "src": "/vehicles/nissan-versa-sv-2016/referencia-wikimedia.webp",
+        "caption": "Imagen de referencia. No es la unidad de DealerPass."
       }
     ]
   },

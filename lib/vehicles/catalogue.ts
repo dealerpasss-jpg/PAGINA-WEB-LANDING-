@@ -63,6 +63,8 @@ export function filterCatalogue(vehicles: CatalogueVehicle[], filters: Catalogue
   });
   const number = (vehicle: CatalogueVehicle, name: string) => Number(vehicleSpec(vehicle, name).replace(/\D/g, ''));
   const priceOrder = (a:CatalogueVehicle,b:CatalogueVehicle,direction:number) => a.price===null?(b.price===null?0:1):b.price===null?-1:(a.price-b.price)*direction;
+  const availabilityRank = (v: CatalogueVehicle) => ({ available: 0, 'coming-soon': 1, unverified: 2, sold: 3 })[v.availability ?? 'unverified'];
+  if (filters.sort === 'featured') result.sort((a,b)=>availabilityRank(a)-availabilityRank(b));
   if (filters.sort === 'price-asc') result.sort((a, b) => priceOrder(a,b,1));
   if (filters.sort === 'price-desc') result.sort((a, b) => priceOrder(a,b,-1));
   if (filters.sort === 'year-desc') result.sort((a, b) => number(b, 'Año') - number(a, 'Año'));

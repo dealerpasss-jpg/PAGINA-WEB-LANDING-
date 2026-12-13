@@ -4,7 +4,7 @@ import { vehicleCatalogue } from '../data/vehicle-catalogue.ts';
 import { defaultCatalogueFilters, filterCatalogue, readCatalogueFilters, vehicleBodyType } from '../lib/vehicles/catalogue.ts';
 
 test('catalogue includes the approved November and December vehicles and preserves previous vehicle order', () => {
-  assert.equal(vehicleCatalogue.length, 26);
+  assert.equal(vehicleCatalogue.length, 29);
   assert.equal(vehicleCatalogue[0].slug,'mazda6-grand-touring-2016');
   assert.deepEqual(vehicleCatalogue.slice(0,16).filter(v=>!['toyota-c-hr-xle-2018','honda-civic-dx-vp-2010','nissan-versa-sr-2020','audi-a4-premium-2017','volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016'].includes(v.slug)).slice(1).map(v=>v.slug),['hyundai-elantra-eco-2018','ford-escape-se-2016','ford-edge-2021','ford-edge-titanium-2018','ford-explorer-xlt-2013','subaru-forester-2015','subaru-impreza-2016']);
   assert.deepEqual(filterCatalogue(vehicleCatalogue, defaultCatalogueFilters), vehicleCatalogue);
@@ -25,7 +25,7 @@ test('sort uses cents and numerical years/mileage without mutating source', () =
   assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, sort: 'price-desc' })[0].price, 1290000);
   assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, sort: 'year-desc' })[0].slug, 'ford-edge-2021');
   assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, sort: 'mileage-asc' })[0].slug, 'ford-escape-se-2016');
-  const unknownSlugs=['volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016','toyota-c-hr-xle-2018','honda-civic-dx-vp-2010','nissan-sentra-sv-2017','volvo-xc90-2020','mercedes-benz-gla-250-4matic-2017','ford-explorer-2015','kia-optima-lx-2016','nissan-versa-sv-2013','ford-fusion-hybrid-2011','volvo-xc90-t6-2017','hyundai-elantra-gls-2013'];
+  const unknownSlugs=['volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016','toyota-c-hr-xle-2018','honda-civic-dx-vp-2010','nissan-sentra-sv-2017','volvo-xc90-2020','mercedes-benz-gla-250-4matic-2017','ford-explorer-2015','kia-optima-lx-2016','nissan-versa-sv-2013','ford-fusion-hybrid-2011','volvo-xc90-t6-2017','hyundai-elantra-gls-2013','volvo-s60-t5-2013','kia-optima-ex-2014','nissan-versa-sv-2016'];
   const withUnknown=vehicleCatalogue.map(v=>v.slug==='volvo-s60-inscription-2019'?{...v,price:null}:v);
   assert.deepEqual(filterCatalogue(withUnknown, { ...defaultCatalogueFilters, sort: 'price-desc' }).slice(-unknownSlugs.length).map(v=>v.slug), unknownSlugs);
   assert.deepEqual(filterCatalogue(withUnknown, { ...defaultCatalogueFilters, sort: 'price-asc' }).slice(-unknownSlugs.length).map(v=>v.slug), unknownSlugs);
@@ -47,7 +47,7 @@ test('body type classifies all approved listings and includes crossovers in SUV'
     'ford-explorer-xlt-2013', 'subaru-forester-2015', 'toyota-c-hr-xle-2018',
     'ford-edge-sel-awd-2017', 'volvo-xc90-2020', 'mercedes-benz-gla-250-4matic-2017', 'ford-explorer-2015', 'volvo-xc90-t6-2017',
   ]);
-  assert.equal(byType('Sedán').length, 11);
+  assert.equal(byType('Sedán').length, 14);
   assert.ok(byType('sedan').includes('honda-civic-dx-vp-2010'));
   assert.deepEqual(byType('hatchback'), ['subaru-impreza-2016']);
   assert.equal(vehicleCatalogue.filter(v=>!vehicleBodyType(v)).length, 0);

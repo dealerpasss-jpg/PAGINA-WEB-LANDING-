@@ -1,7 +1,7 @@
 import type { CatalogueVehicle } from '../../data/vehicle-catalogue.ts';
 
 export type Availability = 'available'|'coming-soon'|'sold'|'unverified';
-export type Publication = {slug:string;vehicleId?:string;inventorySlug?:string;enabled:boolean;photoSources:readonly string[];previewPriceCents?:number};
+export type Publication = {slug:string;vehicleId?:string;inventorySlug?:string;enabled:boolean;photoSources:readonly string[];previewPriceCents?:number;reviewedState?:Exclude<Availability,'unverified'>;ownerPublicAsk?:number};
 export type PublicInventoryRow = {id:string;catalogue_slug:string|null;status:string;asking_cents:number|null};
 export const availabilityCopy = {
  'available': {label:'Disponible',detail:'Disponible para consultar. Confirma su condición antes de comprar.',action:'Ver vehículo'},
@@ -37,10 +37,18 @@ export function projectCatalogue(approved:readonly CatalogueVehicle[],manifest:r
   // It never makes a vehicle purchasable and cannot mask sold/failed source reads.
   const preview=entry.previewPriceCents!==undefined;
   const verifiedPreview=row&&['purchased','repairing','listed'].includes(row.status)&&validPublicPrice(entry.previewPriceCents);
-  const availability:Availability=preview?(row?.status==='sold'?'sold':verifiedPreview?'coming-soon':'unverified'):row?availabilityFor(row.status,row.asking_cents):'unverified';
-  const publicAmount=preview?entry.previewPriceCents:row?.asking_cents;
-  const price=row&&(availability==='available'||availability==='coming-soon')&&validPublicPrice(publicAmount)?publicAmount:null;
+  const reviewed = entry.reviewedState;
+  // Never put a sold unit back up if the source record later closes.
+  const availability:Availability=row?.status==='sold'||reviewed==='sold'?'sold':
+   reviewed==='coming-soon'?'coming-soon':
+   reviewed==='available'&&row&&['purchased','listed'].includes(row.status)?'available':
+   preview?(verifiedPreview?'coming-soon':'unverified'):
+   row?availabilityFor(row.status,row.asking_cents):'unverified';
+  const publicAmount=preview?entry.previewPriceCents:
+   validPublicPrice(row?.asking_cents)?row.asking_cents:entry.ownerPublicAsk;
+  const price=row&&(availability==='available'||availability==='coming-soon'&&!reviewed)&&validPublicPrice(publicAmount)?publicAmount:null;
   return [{slug:source.slug,title:source.title,price,availability,description:source.description,
+   ...(availability==='available'&&price===null&&reviewed==='available'?{priceOnRequest:true as const}:{}),
    specs:source.specs.filter(([key])=>key!=='Estado actual').map(([key,value])=>[key,value]),
    ...(source.bodyStyle?{bodyStyle:source.bodyStyle}:{}),...(source.photoNotice?{photoNotice:source.photoNotice}:{}),
    ...(source.originalPhotos?{originalPhotos:true}:{}),...(source.referenceImage?{referenceImage:true}:{}),photos:selected.map(p=>({src:p!.src,caption:p!.caption}))}];
@@ -52,6 +60,6 @@ export function validCatalogueResponse(value:unknown):value is CatalogueVehicle[
  if(!Array.isArray(value)||value.length>100)return false;
  const slugs=new Set<string>();
  return value.every(v=>{if(!v||typeof v!=='object'||typeof v.slug!=='string'||slugs.has(v.slug)||!Object.hasOwn(availabilityCopy,v.availability))return false;slugs.add(v.slug);
-  if((v.availability==='available'&&!validPublicPrice(v.price))||((v.availability==='sold'||v.availability==='unverified')&&v.price!==null))return false;
+  if((v.availability==='available'&&!validPublicPrice(v.price)&&!(v.price===null&&v.priceOnRequest===true))||((v.availability==='sold'||v.availability==='unverified')&&v.price!==null))return false;
   return typeof v.title==='string'&&typeof v.description==='string'&&(v.price===null||validPublicPrice(v.price))&&Array.isArray(v.specs)&&v.specs.every((s:unknown)=>Array.isArray(s)&&s.length===2&&s.every(x=>typeof x==='string'))&&Array.isArray(v.photos)&&v.photos.length>0&&v.photos.every((p:{src?:unknown;caption?:unknown})=>typeof p.src==='string'&&p.src.startsWith('/vehicles/')&&!p.src.includes('..')&&typeof p.caption==='string');});
 }

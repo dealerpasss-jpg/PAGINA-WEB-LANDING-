@@ -8,8 +8,8 @@ const slugs = ['nissan-sentra-sv-2017', 'ford-edge-sel-awd-2017', 'volvo-xc90-20
 const listings = slugs.map(slug => vehicleCatalogue.find(v => v.slug === slug)!);
 const photoNames = [
   ['portada', 'trasera', 'interior', 'asientos'],
-  ['portada', 'interior', 'motor'],
-  ['portada'], ['portada', 'trasera', 'interior', 'asientos'], ['portada'],
+  ['galeria-unidad-01-20261213','galeria-unidad-02-20261213','galeria-unidad-03-20261213','galeria-unidad-04-20261213'],
+  ['referencia-wikimedia'], ['portada', 'trasera', 'interior', 'asientos'], ['portada'],
 ];
 const manifest: Publication[] = listings.map(v => ({slug:v.slug, inventorySlug:v.slug, enabled:true, photoSources:v.photos.map(p => p.src)}));
 const inventory = slugs.map((slug, i) => ({
@@ -52,17 +52,20 @@ test('December public photo order, provenance and routes match approved assets',
     assert.ok(route.includes('const slug = "'+car.slug+'"'));
     assert.match(route,/publicVehicleMetadata\(slug,/);
     assert.match(route,/<VehicleDetail slug=\{slug\}/);
-    if(i<2) {
+    if(i===0) {
       assert.match(car.photoNotice??'',/fondo editado/);
       assert.ok(!car.originalPhotos && !car.referenceImage);
+    } else if(i===1) {
+      assert.ok(car.originalPhotos && !car.referenceImage);
+      assert.match(car.photos[0].caption,/Fotografía original de esta unidad/);
     } else if(i===3) {
       assert.ok(!car.referenceImage);
       assert.match(car.photoNotice??'',/Imágenes de presentación/);
       assert.doesNotMatch(route,/Fotos de esta unidad pendientes/);
     } else if(i===2) {
       assert.ok(car.referenceImage);
-      assert.match(car.photoNotice??'',/no una foto del vehículo/);
-      assert.match(route,/no una foto del vehículo/);
+      assert.match(car.photoNotice??'',/no corresponde a esta unidad/);
+      assert.match(route,/foto de referencia/);
     } else {
       assert.ok(car.originalPhotos && !car.referenceImage);
       assert.match(car.photos[0].caption,/Fotografía original de esta unidad/);

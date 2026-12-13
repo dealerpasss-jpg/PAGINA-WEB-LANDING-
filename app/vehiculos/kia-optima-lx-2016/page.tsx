@@ -4,7 +4,7 @@ import { publicVehicleMetadata } from '@/lib/vehicles/publication-server';
 const slug = "kia-optima-lx-2016";
 
 export async function generateMetadata() {
-  return publicVehicleMetadata(slug, "Kia Optima LX 2016 blanco. La portada muestra esta unidad. Millaje y documentación por confirmar.");
+  return publicVehicleMetadata(slug, "Kia Optima LX 2016. Las fotografías muestran la unidad del inventario. Confirma el millaje actual y la documentación antes de comprar.");
 }
 
 export default function Page() {

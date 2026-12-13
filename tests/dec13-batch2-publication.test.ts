@@ -16,8 +16,8 @@ test('two new buy-ins are previews, with no fabricated asking price or sale avai
 test('Jeep, XC90 and Elantra select metadata-free actual photos and no reference badges',()=>{
  for(const v of [...cars,vehicleCatalogue.find(v=>v.slug==='jeep-wrangler-2017')!]){
    assert.ok(v.originalPhotos&&!v.referenceImage);
-   assert.equal(v.photos.length,1);
-   assert.equal(v.photos[0].src,'/vehicles/'+v.slug+'/portada-original-20261213.webp');
+   assert.equal(v.photos.length,v.slug==='jeep-wrangler-2017'?1:4);
+   assert.equal(v.photos[0].src,'/vehicles/'+v.slug+(v.slug==='jeep-wrangler-2017'?'/portada-original-20261213.webp':'/galeria-unidad-01-20261213.webp'));
    assert.match(v.photos[0].caption,/Fotografía original de esta unidad/);
    const bytes=readFileSync(new URL('../public'+v.photos[0].src,import.meta.url));
    assert.equal(bytes.toString('ascii',8,12),'WEBP');
