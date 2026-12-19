@@ -133,26 +133,25 @@ export default function ScrollFilm() {
         <div className="film-copy">
           <span className="kicker">
             <i />
-            DEALERPASS / TU SIGUIENTE PASO
+            DEALERPASS / AUTOS EN TAMPA
           </span>
           <h1>
-            El conocimiento
+            Tu próximo carro
             <br />
-            te da las llaves.
+            empieza aquí.
           </h1>
           <p>
-            Aprende a comprar en subastas de Estados Unidos. Evalúa cada
-            oportunidad y toma el control de tu próxima decisión.
+            Explora nuestro inventario en Tampa. También ofrecemos formación en español y opciones de acceso a subastas de Estados Unidos.
           </p>
           <div className="film-actions">
-            <Link className="button" href="/academy">
-              Conocer la formación{" "}
+            <Link className="button" href="/vehiculos">
+              Ver carros{" "}
               <span aria-hidden>
                 <ArrowIcon />
               </span>
             </Link>
-            <Link className="text-link" href="/planes">
-              Ver planes{" "}
+            <Link className="text-link" href="/academy">
+              Conocer la academia{" "}
               <span aria-hidden>
                 <ArrowIcon />
               </span>
@@ -182,15 +181,15 @@ export default function ScrollFilm() {
         <div className="film-arrival">
           <span className="kicker">
             <i />
-            DE LA FORMACIÓN A LA DECISIÓN
+            INVENTARIO DEALERPASS
           </span>
           <h2>
             Tu siguiente paso
             <br />
             empieza aquí.
           </h2>
-          <Link className="button" href="/academy">
-            Explorar la academia{" "}
+          <Link className="button" href="/vehiculos">
+            Explorar el inventario{" "}
             <span aria-hidden>
               <ArrowIcon />
             </span>
