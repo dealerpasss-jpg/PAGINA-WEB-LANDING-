@@ -12,8 +12,8 @@ import "./home-editorial.css";
 
 const routes = [
   { number: "01", title: "Compra tu próximo carro.", description: "Compara fotos, millaje y disponibilidad del inventario en Tampa.", href: "/vehiculos", link: "Ver carros" },
-  { number: "02", title: "Aprende en español.", description: "Entiende el historial, la condición y los costos antes de comprar.", href: "/academy", link: "Conoce la academia" },
-  { number: "03", title: "Explora el acceso a subastas.", description: "Consulta las opciones y condiciones de acceso a subastas de Estados Unidos.", href: "/planes", link: "Ver opciones de acceso" },
+  { number: "02", title: "Aprende en español.", description: "Formación de pago en español para aprender a comprar carros en subasta: lotes, inspección, puja y costos.", href: "/academy", link: "Conoce la academia" },
+  { number: "03", title: "Explora el acceso a subastas.", description: "Consulta cómo solicitar acceso para comprar en subastas de Estados Unidos a través de DealerPass. Sujeto a evaluación y condiciones.", href: "/planes", link: "Ver opciones de acceso" },
 ];
 
 export default function HomePage() {
@@ -24,7 +24,7 @@ export default function HomePage() {
       <section className="he-section he-route" id="experiencia" aria-labelledby="route-title">
         <Reveal className="he-intro">
           <div><span className="he-eyebrow">02 / EL RECORRIDO DEALERPASS</span><h2 id="route-title">Compra, aprende<br /><span>o explora subastas.</span></h2></div>
-          <p>Tres formas de usar DealerPass, según lo que estés buscando hoy.</p>
+          <p>Somos DealerPass, un dealer de autos usados en Tampa. Aquí puedes ver nuestros carros, conocer la escuela y consultar cómo acceder a subastas con nosotros.</p>
         </Reveal>
         <div className="he-route-grid">{routes.map(route => <Link className="he-route-link" href={route.href} key={route.number}>
           <span className="he-route-number">{route.number}</span><div><h3>{route.title}</h3><p>{route.description}</p><span className="he-inline-link">{route.link} <ArrowIcon /></span></div>
