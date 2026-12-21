@@ -4,14 +4,14 @@ import { vehicleCatalogue } from '../data/vehicle-catalogue.ts';
 import { defaultCatalogueFilters, filterCatalogue, readCatalogueFilters, vehicleBodyType } from '../lib/vehicles/catalogue.ts';
 
 test('catalogue includes the approved November and December vehicles and preserves previous vehicle order', () => {
-  assert.equal(vehicleCatalogue.length, 29);
-  assert.equal(vehicleCatalogue[0].slug,'mazda6-grand-touring-2016');
-  assert.deepEqual(vehicleCatalogue.slice(0,16).filter(v=>!['toyota-c-hr-xle-2018','honda-civic-dx-vp-2010','nissan-versa-sr-2020','audi-a4-premium-2017','volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016'].includes(v.slug)).slice(1).map(v=>v.slug),['hyundai-elantra-eco-2018','ford-escape-se-2016','ford-edge-2021','ford-edge-titanium-2018','ford-explorer-xlt-2013','subaru-forester-2015','subaru-impreza-2016']);
+  assert.equal(vehicleCatalogue.length, 33);
+  assert.deepEqual(vehicleCatalogue.slice(0,5).map(v=>v.slug),['kia-forte-lxs-2019','toyota-camry-hybrid-se-2019','toyota-prius-iv-2010','nissan-rogue-s-2018','mazda6-grand-touring-2016']);
+  assert.deepEqual(vehicleCatalogue.slice(4,20).filter(v=>!['toyota-c-hr-xle-2018','honda-civic-dx-vp-2010','nissan-versa-sr-2020','audi-a4-premium-2017','volvo-s60-inscription-2019','jeep-wrangler-2017','ford-escape-2014','mercedes-benz-gla-250-2016'].includes(v.slug)).slice(1).map(v=>v.slug),['hyundai-elantra-eco-2018','ford-escape-se-2016','ford-edge-2021','ford-edge-titanium-2018','ford-explorer-xlt-2013','subaru-forester-2015','subaru-impreza-2016']);
   assert.deepEqual(filterCatalogue(vehicleCatalogue, defaultCatalogueFilters), vehicleCatalogue);
 });
 test('search is accent insensitive, case insensitive, and matches every word', () => {
   assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, query: '  FORD blanco  ' }).length, 2);
-  assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, query: 'automatica' }).length, 6);
+  assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, query: 'automatica' }).length, 7);
   assert.equal(filterCatalogue(vehicleCatalogue, { ...defaultCatalogueFilters, query: '2016 subaru' })[0].slug, 'subaru-impreza-2016');
 });
 test('make combines with search and unknown matches remain honest empty results', () => {
@@ -42,14 +42,15 @@ test('body type classifies all approved listings and includes crossovers in SUV'
   const byType = (tipo: string) => filterCatalogue(vehicleCatalogue, readCatalogueFilters(new URLSearchParams({tipo}))).map(v=>v.slug);
   const suvs = byType('suv');
   assert.deepEqual(suvs, [
+    'nissan-rogue-s-2018',
     'jeep-wrangler-2017', 'ford-escape-2014', 'mercedes-benz-gla-250-2016',
     'ford-escape-se-2016', 'ford-edge-2021', 'ford-edge-titanium-2018',
     'ford-explorer-xlt-2013', 'subaru-forester-2015', 'toyota-c-hr-xle-2018',
     'ford-edge-sel-awd-2017', 'volvo-xc90-2020', 'mercedes-benz-gla-250-4matic-2017', 'ford-explorer-2015', 'volvo-xc90-t6-2017',
   ]);
-  assert.equal(byType('Sedán').length, 14);
+  assert.equal(byType('Sedán').length, 16);
   assert.ok(byType('sedan').includes('honda-civic-dx-vp-2010'));
-  assert.deepEqual(byType('hatchback'), ['subaru-impreza-2016']);
+  assert.deepEqual(byType('hatchback'), ['toyota-prius-iv-2010','subaru-impreza-2016']);
   assert.equal(vehicleCatalogue.filter(v=>!vehicleBodyType(v)).length, 0);
 });
 
@@ -94,7 +95,7 @@ test('availability combines with make/search and URL returns while rejecting unk
 });
 test('available related cars rank availability before make without mutating catalogue or inventing alternatives',async()=>{
  const {relatedVehicles}=await import('../lib/vehicles/catalogue.ts');
- const current={...vehicleCatalogue[0],availability:'available' as const};
+ const current={...vehicleCatalogue.find(v=>v.slug==='mazda6-grand-touring-2016')!,availability:'available' as const};
  const soon={...current,slug:'same-make-soon',availability:'coming-soon' as const};
  const available=vehicleCatalogue.slice(-3).map(v=>({...v,availability:'available' as const}));
  const source=[current,soon,...available];assert.deepEqual(relatedVehicles(source,current),available);assert.equal(source[1],soon);

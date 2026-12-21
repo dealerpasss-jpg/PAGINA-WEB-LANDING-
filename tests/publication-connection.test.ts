@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { vehicleCatalogue } from '../data/vehicle-catalogue.ts';
 import { availabilityFor, projectCatalogue, publicPrice, validCatalogueResponse, unverifiedCatalogue, type PublicInventoryRow, type Publication } from '../lib/vehicles/publication.ts';
 import { filterCatalogue, defaultCatalogueFilters } from '../lib/vehicles/catalogue.ts';
-const approved=vehicleCatalogue.slice(0,2);
+const approved=['mazda6-grand-touring-2016','hyundai-elantra-eco-2018'].map(slug=>vehicleCatalogue.find(v=>v.slug===slug)!);
 const manifest:Publication[]=approved.map((v,i)=>({slug:v.slug,vehicleId:'private-'+i,enabled:true,photoSources:v.photos.map(p=>p.src)}));
 const rows:PublicInventoryRow[]=manifest.map(p=>({id:p.vehicleId!,catalogue_slug:null,status:'listed',asking_cents:750000}));
 test('availability follows current status, never equates purchased or repair with available',()=>{

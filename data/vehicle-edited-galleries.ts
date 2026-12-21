@@ -1,6 +1,190 @@
 export type CataloguePresentationPhoto = { src: string; caption: string };
 // Checked, owner-supplied presentation galleries. Index zero is the cover.
 export const editedGalleries: Readonly<Partial<Record<string, CataloguePresentationPhoto[]>>> = {
+  "kia-forte-lxs-2019": [
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-01.jpg",
+      "caption": "Vista delantera en ángulo · fondo editado"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-02.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-03.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-04.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-05.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-06.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-07.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-08.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-09.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-10.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-11.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-12.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    }
+  ],
+  "toyota-camry-hybrid-se-2019": [
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-01.jpg",
+      "caption": "Vista delantera en ángulo · fondo editado"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-02.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-03.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-04.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-05.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-06.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-07.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-08.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-09.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-10.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    }
+  ],
+  "toyota-prius-iv-2010": [
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-01.jpg",
+      "caption": "Vista delantera en ángulo · fondo editado"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-02.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-03.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-04.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-05.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-06.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-07.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-08.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-09.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-10.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    }
+  ],
+  "nissan-rogue-s-2018": [
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-01.jpg",
+      "caption": "Vista delantera en ángulo · fondo editado"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-02.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-03.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-04.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-05.jpg",
+      "caption": "Exterior de esta unidad · fondo editado"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-06.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-07.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-08.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-09.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-10.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-11.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    },
+    {
+      "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-12.jpg",
+      "caption": "Interior o detalle de esta unidad · edición visual"
+    }
+  ],
   "kia-optima-lx-2016": [
     {
       "src": "/vehicles/kia-optima-lx-2016/presentacion-20261213-01.webp",

@@ -9,7 +9,7 @@ export function isPlan(value: unknown): value is PaidPlan {
 export function safeNext(value: unknown) {
   return typeof value === "string" &&
     /^\/(?![\/\\])/.test(value) &&
-    !/[\\\r\n]/.test(value)
+    !/[\\\u0000-\u001f\u007f]/.test(value)
     ? value
     : "/mi-cuenta";
 }

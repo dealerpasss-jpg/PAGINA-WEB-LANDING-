@@ -1,0 +1,12 @@
+# Acceso de inversionistas · DealerPass
+
+Inicio: `/ingresar?mode=registro&next=%2Fmi-cuenta%2Finversiones`. Cada persona crea su propia contraseña, acepta los términos y confirma el correo que proporcionó al administrador. El enlace de registro debe abrirse en el mismo navegador. El primer acceso confirmado aprovisiona su perfil básico; no cambia un rol existente ni concede una membresía o un plan de Academia.
+
+El administrador puede consultar el directorio en `/equipo/cuentas` y asignar un participante desde la ficha de un vehículo. Se usa el mismo correo que se confirmó al registrarse. Solo la asignación explícita del administrador autoriza el vínculo; acceder a Inversiones asocia una asignación pendiente únicamente con el ID autenticado y correo confirmado, no con datos de formulario. Los roles existentes no cambian. La cuenta puede consultar sus vehículos, fotos, aportes y devoluciones; no ve socios, compras, gastos o auditoría ajenos. Retirar una asignación conserva su historial administrativo y bloquea al inversionista.
+
+## Lista antes de publicar
+- Verificar en Supabase → Authentication → Sign In / Providers que Email y Confirm email estén habilitados. No deshabilitar confirmación para sortear un error, porque el correo verificado es condición de acceso.
+- En Authentication → URL Configuration, Site URL debe coincidir con APP_URL y la lista permitida debe cubrir el callback de registro/recuperación del dominio correcto. Probar el origen principal y sus redirecciones canónicas.
+- En Authentication → Emails → SMTP Settings, verificar proveedor transaccional, dominio remitente y entrega a un buzón fuera del equipo. El servicio incorporado es limitado a miembros del proyecto; consultar https://supabase.com/docs/guides/auth/auth-smtp. No guardar credenciales en este repositorio ni usar claves de producción en preview.
+- En un Supabase de prueba, usar dos correos de prueba y uno sin asignaciones. Confirmar correo, acceso, creación de perfil, cierre y recuperación. Asignar ambos al mismo vehículo con montos distintos y uno a otro vehículo; comprobar aislamiento por cuenta, fotos, montos, revocación, acceso anónimo y que un estudiante no puede editar roles ni concesiones. Validar previamente una cuenta de administrador y una de Academia.
+- Ninguna migración nueva para este cambio. Las asignaciones de inversionistas reales no se importan ni se envían invitaciones automáticamente.

@@ -28,10 +28,14 @@ test('presentation galleries replace the full photographed series without modify
   assert.equal(row.referenceImage,undefined);assert.equal(row.originalPhotos,undefined);
   for(const [n,photo] of row.photos.entries()){
    const slot=String(n+1).padStart(2,'0');
-   assert.equal(photo.src,`/vehicles/${old.slug}/presentacion-20261213-${slot}.webp`);
+   const dec19 = ['kia-forte-lxs-2019','toyota-camry-hybrid-se-2019','toyota-prius-iv-2010','nissan-rogue-s-2018'].includes(old.slug);
+   assert.equal(photo.src,dec19 ? `/vehicles/${old.slug}/presentacion-20261219-${slot}.jpg` : `/vehicles/${old.slug}/presentacion-20261213-${slot}.webp`);
    const b=readFileSync(new URL('../public'+photo.src,import.meta.url));
-   assert.equal(b.toString('ascii',0,4),'RIFF');
-   assert.equal(b.toString('ascii',8,12),'WEBP');
+   if (dec19) assert.deepEqual([...b.subarray(0,3)],[255,216,255]);
+   else {
+    assert.equal(b.toString('ascii',0,4),'RIFF');
+    assert.equal(b.toString('ascii',8,12),'WEBP');
+   }
    assert.ok(!b.includes(Buffer.from('EXIF'))&&!b.includes(Buffer.from('XMP ')));
    const id=createHash('sha256').update(b).digest('hex');
    assert.ok(!seen.has(id),'A published photograph was duplicated');

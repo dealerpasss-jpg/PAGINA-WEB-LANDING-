@@ -9,7 +9,7 @@ const slugs = ['kia-optima-lx-2016','nissan-versa-sv-2013','ford-fusion-hybrid-2
 const cars = slugs.map(slug=>vehicleCatalogue.find(v=>v.slug===slug)!);
 
 test('new owner-approved catalog entries are original-photo previews without invented prices or mileage',()=>{
-  assert.deepEqual(vehicleCatalogue.slice(21,24).map(v=>v.slug),slugs);
+  assert.deepEqual(vehicleCatalogue.filter(v=>slugs.includes(v.slug)).map(v=>v.slug),slugs);
   assert.deepEqual(cars.map(v=>v.specs.find(([k])=>k==='Millaje')?.[1]),['108.588 mi','150.119 mi','133.336 mi']);
   assert.deepEqual(cars.map(v=>v.price),[null,null,null]);
   const byMileage=filterCatalogue(vehicleCatalogue,{...defaultCatalogueFilters,sort:'mileage-asc'}).filter(v=>slugs.includes(v.slug));

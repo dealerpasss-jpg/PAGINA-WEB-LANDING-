@@ -6,6 +6,11 @@ import type { Publication } from './publication';
 // New publications link by the public slug, not a private record identifier.
 // The existing unique catalogue_slug column makes this an exact lookup.
 export const approvedInventorySlugs = [
+ // December 19: exact reviewed gallery links. Availability comes from the live listed row.
+ 'kia-forte-lxs-2019',
+ 'toyota-camry-hybrid-se-2019',
+ 'toyota-prius-iv-2010',
+ 'nissan-rogue-s-2018',
  'jeep-wrangler-2017',
  'ford-escape-2014',
  'mercedes-benz-gla-250-2016',

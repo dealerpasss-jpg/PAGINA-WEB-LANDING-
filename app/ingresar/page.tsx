@@ -2,6 +2,7 @@ import Link from "next/link";
 import ProfileFields from "@/components/ProfileFields";
 import AccountShell from "@/components/AccountShell";
 import { configured } from "@/lib/academy/server";
+import { INVESTOR_HOME, isInvestorDestination } from "@/lib/academy/account-flow";
 import { safeNext } from "@/lib/academy/policy";
 export const dynamic = "force-dynamic";
 export default async function Page({
@@ -11,6 +12,20 @@ export default async function Page({
 }) {
   const searchParams = await searchParamsPromise;
   const next = safeNext(searchParams.next);
+  const investor = isInvestorDestination(next);
+  if (searchParams.mode === "confirmar") return (
+    <AccountShell compact kicker={investor ? "DEALERPASS / INVERSIONISTAS" : "DEALERPASS / TU CUENTA"} title="Confirma tu correo">
+      <section className="account-card" role="status">
+        <p>Si el registro se completó, recibirás un correo de DealerPass. Ábrelo en este mismo navegador y pulsa el enlace de confirmación.</p>
+        <p>Revisa spam o correo no deseado. Si ya habías confirmado tu cuenta, puedes entrar directamente.</p>
+      </section>
+      <div className="account-links">
+        <Link href={"/ingresar?next=" + encodeURIComponent(next)}>Iniciar sesión</Link>
+        <Link href={"/ingresar?mode=registro&next=" + encodeURIComponent(next)}>Revisar correo y registrarme</Link>
+        <Link href={"/ingresar?mode=recuperar&next=" + encodeURIComponent(next)}>Recuperar acceso</Link>
+      </div>
+    </AccountShell>
+  );
   if (searchParams.mode === "enviado") return (
     <AccountShell compact kicker="DEALERPASS / RECUPERAR ACCESO" title="Revisa tu correo">
       <div className="recovery-confirmation" role="status">
@@ -31,20 +46,19 @@ export default async function Page({
   return (
     <AccountShell
       compact
-      kicker="DEALERPASS / ACADEMIA"
+      kicker={investor ? "DEALERPASS / INVERSIONISTAS" : "DEALERPASS / TU CUENTA"}
       title={
         reset
           ? "Recupera tu acceso"
           : signup
-            ? "Crea tu cuenta"
+            ? investor ? "Crea tu cuenta de inversionista" : "Crea tu cuenta"
             : "Bienvenido de nuevo"
       }
     >
-      <p>{reset ? "Te enviaremos un enlace para cambiar tu contraseña." : signup ? "Regístrate para elegir tu formación y seguir tu progreso." : "Ingresa para continuar con tu formación."}</p>
+      <p>{reset ? "Te enviaremos un enlace para cambiar tu contraseña." : investor ? "Usa el correo que le diste a DealerPass. Una vez confirmado, verás solo las inversiones que te haya asignado el administrador." : signup ? "Regístrate para elegir tu formación y seguir tu progreso." : "Ingresa para continuar a tu perfil, formación e inversiones."}</p>
       {!configured() ? (
         <div className="account-notice">
-          El acceso está en preparación. Todavía no se reciben registros ni
-          pagos.
+          El registro no está disponible en este entorno. Inténtalo desde el sitio oficial de DealerPass.
         </div>
       ) : (
         <>
@@ -115,6 +129,7 @@ export default async function Page({
           </div>
         </>
       )}
+      {!investor && !reset && <div className="account-links"><Link href={"/ingresar?mode=" + (signup ? "registro" : "login") + "&next=" + encodeURIComponent(INVESTOR_HOME)}>Acceso para inversionistas</Link></div>}
       {searchParams.message && (
         <p role="status" className="account-notice">
           {searchParams.message}

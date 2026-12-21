@@ -18,7 +18,7 @@ const inventory = slugs.map((slug, i) => ({
 }));
 
 test('December vehicles use exact slugs, approved public specifications and no invented prices', () => {
-  assert.deepEqual(vehicleCatalogue.slice(16,16+slugs.length).map(v => v.slug), slugs);
+  assert.deepEqual(vehicleCatalogue.filter(v=>slugs.includes(v.slug)).map(v => v.slug), slugs);
   assert.deepEqual(listings.map(v => v.specs.find(([k]) => k === 'Millaje')?.[1]), ['180.197 mi','85.717 mi','161.912 mi','100.852 mi','135.000 mi']);
   assert.deepEqual(listings.map(v => v.price), [null,650000,null,null,null]);
   assert.match(listings[0].description, /tablero está por confirmar/);
