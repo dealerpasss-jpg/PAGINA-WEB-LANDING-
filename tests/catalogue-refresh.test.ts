@@ -17,7 +17,7 @@ test('visible refresh replaces status, failure removes stale asking, hidden tabs
   const module={exports:{} as any};new Function('require','module','exports',code)((key:string)=>{assert.ok(key in imports,key);return imports[key];},module,module.exports);
   module.exports.useLiveCatalogue(initial);const stop=effect!();await new Promise(resolve=>setTimeout(resolve,0));assert.equal(state.values[0].price,750000);assert.equal(calls,1);
   response={...response,availability:'sold',price:null};clock+=2000;window.dispatchEvent(new Event('focus'));await new Promise(resolve=>setTimeout(resolve,0));assert.equal(state.values[0].availability,'sold');
-  failed=true;clock+=2000;interval!();await new Promise(resolve=>setTimeout(resolve,0));assert.equal(state.values[0].availability,'unverified');assert.equal(state.values[0].price,null);
+  failed=true;clock+=2000;interval!();await new Promise(resolve=>setTimeout(resolve,0));assert.equal(state.values[0].availability,'sold');assert.equal(state.values[0].price,null);
   document.visibilityState='hidden';clock+=2000;const before=calls;interval!();window.dispatchEvent(new Event('focus'));await new Promise(resolve=>setTimeout(resolve,0));assert.equal(calls,before);
   stop();assert.equal(interval,undefined);document.visibilityState='visible';window.dispatchEvent(new Event('focus'));document.dispatchEvent(new Event('visibilitychange'));assert.equal(calls,before);
  } finally {Date.now=originalNow;for(const key of Object.keys(globals)){const descriptor=descriptors[key];if(descriptor)Object.defineProperty(globalThis,key,descriptor);else Reflect.deleteProperty(globalThis,key);}}

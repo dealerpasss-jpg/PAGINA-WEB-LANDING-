@@ -29,10 +29,11 @@ test('coming-soon gets its own launch header and honest exploration CTA without 
 test('available, sold and uncertain cards never borrow the launch treatment',()=>{
  for(const state of ['available','sold','unverified'] as const){const html=render(state);assert.doesNotMatch(html,/ADELANTO DEALERPASS|launchHeader|launchAction|No disponible para compra todavía/);assert.match(html,new RegExp(publication.availabilityCopy[state].label));if(state!=='available')assert.doesNotMatch(html,/\$7,500/);}
 });
-test('home reuses the exact same coming-soon card and keeps the other editorial cards',()=>{
+test('home highlights available cars only, not coming-soon or sold inventory',()=>{
  const Home=load('components/HomeInventory.tsx',{'./VehicleCards':cards,'./Reveal':({children,className}:any)=>React.createElement('div',{className},children),'@/lib/vehicles/use-live-catalogue':{useLiveCatalogue:(initial:unknown)=>initial}}).default;
- const html=renderToStaticMarkup(React.createElement(Home,{initial:[{...vehicleCatalogue[0],availability:'available'},{...elantra,availability:'coming-soon'}]}));
- assert.equal((html.match(/ADELANTO DEALERPASS/g)||[]).length,1);assert.equal((html.match(/class="he-vehicle"/g)||[]).length,1);assert.match(html,/data-availability="coming-soon"/);assert.match(html,/Ver adelanto/);assert.match(html,/Foto provisional/);
+ const sold={...vehicleCatalogue[2],availability:'sold',slug:'archived-test-car'};
+ const html=renderToStaticMarkup(React.createElement(Home,{initial:[{...vehicleCatalogue[0],availability:'available'},{...elantra,availability:'coming-soon'},sold]}));
+ assert.equal((html.match(/class="he-vehicle"/g)||[]).length,1);assert.doesNotMatch(html,/coming-soon|ADELANTO DEALERPASS|archived-test-car/);
 });
 test('launch styling preserves photo provenance, narrow layouts and reduced-effects fallbacks',()=>{
  const styles=readFileSync(new URL('../app/vehiculos/vehicles.module.css',import.meta.url),'utf8');

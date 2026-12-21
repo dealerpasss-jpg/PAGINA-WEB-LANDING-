@@ -48,6 +48,7 @@ export default async function Page({
       )}
       {admin && (
         <>
+          <section className="account-card"><h2>Consultas del sitio</h2><p>Mensajes de clientes e inversionistas enviados desde el formulario.</p><Link className="text-link" href="/equipo/contactos">Abrir bandeja de contacto</Link></section>
           <h2 id="admisiones">Solicitudes Elite</h2>
           {!applications?.length && <p>No hay solicitudes pendientes.</p>}
           {applications?.map((a) => (

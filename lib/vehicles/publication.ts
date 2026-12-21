@@ -54,7 +54,7 @@ export function projectCatalogue(approved:readonly CatalogueVehicle[],manifest:r
    ...(source.originalPhotos?{originalPhotos:true}:{}),...(source.referenceImage?{referenceImage:true}:{}),photos:selected.map(p=>({src:p!.src,caption:p!.caption}))}];
  });
 }
-export function unverifiedCatalogue(vehicles:readonly CatalogueVehicle[]):CatalogueVehicle[] {return vehicles.map(v=>({...v,price:null,availability:'unverified'}));}
+export function unverifiedCatalogue(vehicles:readonly CatalogueVehicle[]):CatalogueVehicle[] {return vehicles.map(v=>({...v,price:null,availability:v.availability==='sold'?'sold':'unverified'}));}
 // API data is public, but still validate its shape before replacing a rendered snapshot.
 export function validCatalogueResponse(value:unknown):value is CatalogueVehicle[] {
  if(!Array.isArray(value)||value.length>100)return false;

@@ -45,7 +45,7 @@ const reviewedState: Partial<Record<string, NonNullable<Publication['reviewedSta
   "mercedes-benz-gla-250-2016": "coming-soon",
   "hyundai-elantra-gls-2013": "coming-soon",
   "ford-escape-se-2016": "coming-soon",
-  "nissan-versa-sr-2020": "coming-soon",
+  "nissan-versa-sr-2020": "sold",
   "kia-optima-lx-2016": "available",
   "nissan-versa-sv-2013": "available",
   "ford-fusion-hybrid-2011": "available",

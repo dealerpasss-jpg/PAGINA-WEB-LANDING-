@@ -54,4 +54,4 @@ El catálogo público y el inventario privado son fuentes distintas. Registrar u
 
 Consulta `docs/ACADEMY_PAYMENTS.md` antes de trabajar con membresías o cobros. `PAYMENTS_ENABLED` debe permanecer desactivado hasta que precios, contenido, condiciones y pruebas estén aprobados. Crear una cuenta no activa una membresía.
 
-Las presentaciones, lecciones, sesiones y recursos deben publicarse solo cuando estén confirmados. El formulario de contacto depende de `LEAD_FORM_WEBHOOK_URL`; WhatsApp depende de `NEXT_PUBLIC_WHATSAPP_NUMBER`. Sin configuración, la interfaz debe explicar que la atención está en preparación, no prometer envíos o mostrar un canal ficticio.
+Las presentaciones, lecciones, sesiones y recursos deben publicarse solo cuando estén confirmados. El formulario requiere APP_URL y la migración de bandeja privada; consulta [Operación de contacto](docs/CONTACT_INBOX.md). WhatsApp depende de `NEXT_PUBLIC_WHATSAPP_NUMBER`: nunca se publica un número sin confirmar.

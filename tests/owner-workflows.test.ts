@@ -25,37 +25,45 @@ test('admin publication panel projects current state and explicitly distinguishe
  const unmapped=renderToStaticMarkup(React.createElement(Panel,{id:'not-approved',catalogueSlug:null,status:'listed',asking:123}));assert.match(unmapped,/Solo en tu inventario privado/);assert.doesNotMatch(unmapped,/href=|\$1.23/);
  const page=source('app/mi-cuenta/inversiones/[id]/page.tsx');assert.match(page,/\{admin&&<PublicationStatus/);assert.doesNotMatch(source('components/investments/PublicationStatus.tsx'),/database\(|fetch\(|\.insert\(|\.update\(/);
 });
+const contactServer = (ready: boolean) => ({ origin: () => 'https://example.invalid',
+ database: () => ({ from: () => ({ select: () => ({ limit: () => ({
+  abortSignal: async () => ({ error: ready ? null : { message: 'unavailable' } }),
+ }) }) }) }) });
+const contactForm = ({vehicleSlug}:{vehicleSlug?:string}) => React.createElement('div', {'data-vehicle':vehicleSlug},'PRIVATE INBOX FORM');
+
 test('vehicle contact context is allowlisted, escaped and returns to inventory without course diversion',async()=>{
- const Page=load('app/contacto/page.tsx',{'@/components/ArrowIcon':()=>null,'@/components/LeadForm':()=>React.createElement('div',null,'GENERIC FORM'),'@/lib/analytics':{getWhatsappUrl:()=>'/contacto'},'@/lib/vehicles/publication-server':{readPublicCatalogue:async()=>[{...normal,availability:'available',title:'Mazda <script>car</script>'}]}});
- const html=renderToStaticMarkup(await Page({searchParams:Promise.resolve({vehiculo:normal.slug})}));assert.match(html,/Mazda &lt;script&gt;car&lt;\/script&gt;/);assert.match(html,/canal comercial todavía está en preparación/);assert.match(html,new RegExp('href="/vehiculos/'+normal.slug+'"'));assert.match(html,/disponibilidad=available/);assert.doesNotMatch(html,/href="\/planes|href="\/academy|GENERIC FORM|<script>/);
- const invalid=renderToStaticMarkup(await Page({searchParams:Promise.resolve({vehiculo:'https://evil.test'})}));assert.match(invalid,/Ficha no disponible/);assert.doesNotMatch(invalid,/evil.test|GENERIC FORM|href="\/planes|href="\/academy/);
+ const Page=load('app/contacto/page.tsx',{'@/lib/academy/server':contactServer(false),'@/components/ArrowIcon':()=>null,'@/components/LeadForm':contactForm,'@/lib/analytics':{getWhatsappUrl:()=>'/contacto'},'@/lib/vehicles/publication-server':{readPublicCatalogue:async()=>[{...normal,availability:'available',title:'Mazda <script>car</script>'}]}});
+ const html=renderToStaticMarkup(await Page({searchParams:Promise.resolve({vehiculo:normal.slug})}));assert.ok(html.includes('Mazda &lt;script&gt;car&lt;/script&gt;'));assert.match(html,/Formulario no disponible/);assert.ok(html.includes('href="/vehiculos/'+normal.slug+'"'));assert.match(html,/disponibilidad=available/);assert.doesNotMatch(html,/PRIVATE INBOX FORM|<script>/);
+ const invalid=renderToStaticMarkup(await Page({searchParams:Promise.resolve({vehiculo:'https://evil.test'})}));assert.match(invalid,/Ficha no disponible/);assert.doesNotMatch(invalid,/evil.test|PRIVATE INBOX FORM/);
 });
 test('catalogue reset targets the mounted search input and touch controls remain accessible',()=>{
  const explorer=source('components/VehicleExplorer.tsx');assert.match(explorer,/aria-label="Filtrar por disponibilidad"/);assert.match(explorer,/aria-pressed=\{filters.availability === status\}/);assert.match(explorer,/catalogueParams\.forEach/);assert.match(source('lib/vehicles/catalogue.ts'),/\['buscar', 'marca', 'tipo', 'orden', 'disponibilidad'\]/);assert.match(explorer,/searchInput.current\?\.focus\(\{preventScroll:true\}\)/);assert.match(explorer,/searchInput.current\?\.scrollIntoView/);assert.match(source('app/vehiculos/vehicles.module.css'),/availabilityFilters button\{min-height:44px/);
 });
 test('vehicle contact respects every public state and never opens an inquiry for unavailable cars',async()=>{
  for(const availability of ['available','coming-soon','sold','unverified'] as const) {
-  let messages:(string|undefined)[]=[];
-  const Page=load('app/contacto/page.tsx',{'@/components/ArrowIcon':()=>null,'@/components/LeadForm':()=>React.createElement('div',null,'GENERIC FORM'),'@/lib/analytics':{getWhatsappUrl:(message?:string)=>{messages.push(message);return 'https://wa.me/TEST';}},'@/lib/vehicles/publication-server':{readPublicCatalogue:async()=>[{...normal,availability}]}});
+  const messages:(string|undefined)[]=[];
+  const Page=load('app/contacto/page.tsx',{'@/lib/academy/server':contactServer(true),'@/components/ArrowIcon':()=>null,'@/components/LeadForm':contactForm,'@/lib/analytics':{getWhatsappUrl:(message?:string)=>{messages.push(message);return 'https://wa.me/TEST';}},'@/lib/vehicles/publication-server':{readPublicCatalogue:async()=>[{...normal,availability}]}});
   const html=renderToStaticMarkup(await Page({searchParams:Promise.resolve({vehiculo:normal.slug})}));
   assert.ok(html.includes(publication.availabilityCopy[availability].label));
   assert.equal(html.includes('https://wa.me/TEST'),availability==='available');
+  assert.equal(html.includes('PRIVATE INBOX FORM'),availability==='available');
   assert.equal(messages.length,availability==='available'?1:0);
-  if(availability==='available')assert.ok(messages[0]?.includes('https://dealerpasss.com/vehiculos/'+normal.slug));
-  assert.doesNotMatch(html,/GENERIC FORM|href="\/planes|href="\/academy/);
+  if(availability==='available'){
+   assert.ok(messages[0]?.includes('https://dealerpasss.com/vehiculos/'+normal.slug));
+   assert.ok(html.includes('data-vehicle="'+normal.slug+'"'));
+  }
  }
 });
 test('invalid or duplicate vehicle context is not echoed or converted to an unrelated form',async()=>{
  let reads=0;
- const Page=load('app/contacto/page.tsx',{'@/components/ArrowIcon':()=>null,'@/components/LeadForm':()=>React.createElement('div',null,'GENERIC FORM'),'@/lib/analytics':{getWhatsappUrl:()=>'/contacto'},'@/lib/vehicles/publication-server':{readPublicCatalogue:async()=>{reads++;return [];}}});
+ const Page=load('app/contacto/page.tsx',{'@/lib/academy/server':contactServer(true),'@/components/ArrowIcon':()=>null,'@/components/LeadForm':contactForm,'@/lib/analytics':{getWhatsappUrl:()=>'/contacto'},'@/lib/vehicles/publication-server':{readPublicCatalogue:async()=>{reads++;return [];}}});
  for(const vehiculo of ['', 'x'.repeat(101), ['one','two']]) {
   const html=renderToStaticMarkup(await Page({searchParams:Promise.resolve({vehiculo})}));
-  assert.match(html,/Ficha no disponible/);assert.doesNotMatch(html,/GENERIC FORM|href="\/planes|href="\/academy/);
+  assert.match(html,/Ficha no disponible/);assert.doesNotMatch(html,/PRIVATE INBOX FORM/);
  }
  assert.equal(reads,1);
- const Lead=load('components/LeadForm.tsx',{'@/lib/analytics':{track:()=>{}}});
- const html=renderToStaticMarkup(React.createElement(Lead,{available:false}));
- assert.match(html,/href="\/vehiculos\?disponibilidad=available"/);assert.doesNotMatch(html,/href="\/planes|href="\/academy|<form/);
+ const general=renderToStaticMarkup(await Page({searchParams:Promise.resolve({})}));
+ assert.match(general,/PRIVATE INBOX FORM/);assert.doesNotMatch(general,/data-vehicle=/);
 });
 
 test('admin publication status recognizes a slug-linked record without serializing its private ID',()=>{

@@ -18,10 +18,10 @@ function AuthLinks({ mobile = false, close }: { mobile?: boolean; close?: () => 
   </>;
 }
 const links = [
+  { href: "/vehiculos", label: "Ver carros" },
   { href: "/academy", label: "Academia" },
-  { href: "/vehiculos", label: "Vehículos" },
+  { href: "/planes", label: "Acceso a subastas" },
   { href: "/metodo-margen", label: "Calculadora" },
-  { href: "/planes", label: "Planes" },
 ];
 export default function Header() {
   const path = usePathname();

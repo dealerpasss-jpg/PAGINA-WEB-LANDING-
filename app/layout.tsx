@@ -24,10 +24,11 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "DealerPass | Acceso y educación para subastas de vehículos en USA",
+  title: "DealerPass | Autos usados en Tampa, Academia y Subastas",
   description:
-    "Accede a subastas de vehículos en Estados Unidos mediante dealers certificados y aprende a analizar costos, riesgos y ofertas con DealerPass.",
+    "Explora autos usados en Tampa con DealerPass. Conoce también la Academia en español y las opciones de acceso a subastas de Estados Unidos.",
   keywords: [
+    "autos usados en Tampa",
     "subastas de carros en Estados Unidos",
     "comprar carros en Copart",
     "acceso a subastas para dealers",
