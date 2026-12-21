@@ -1,3 +1,4 @@
+import { registrationDestination, registrationProblem, signupFailureCode } from "@/lib/academy/account-flow";
 import { passwordError } from "@/lib/academy/password";
 import { readProfile } from "@/lib/academy/profile";
 import { NextResponse } from "next/server";
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const action = String(form.get("action"));
   const next = safeNext(form.get("next"));
-  const email = String(form.get("email") || "").trim();
+  const email = String(form.get("email") || "").trim().toLowerCase();
   const password = String(form.get("password") || "");
   const client = await auth();
   let message = "";
@@ -52,19 +53,22 @@ export async function POST(request: Request) {
   ) {
     const profile = readProfile(form);
     if (profile.error) return NextResponse.redirect(new URL("/ingresar?mode=registro&next=" + encodeURIComponent(next) + "&message=" + encodeURIComponent(profile.error), origin()), 303);
-    const destination = "/mi-cuenta/perfil?welcome=1&next=" + encodeURIComponent(next);
+    const destination = registrationDestination(next);
     const { error } = await client.auth.signUp({
       email,
       password,
       options: {
         data: { ...profile.data, terms_accepted_at: new Date().toISOString(), terms_version: "2026-10-24", preferences_updated_at: new Date().toISOString() },
         emailRedirectTo:
-          origin() + "/auth/callback?next=" + encodeURIComponent(destination),
+          origin() + "/auth/callback?flow=registro&next=" + encodeURIComponent(destination),
       },
     });
-    message = error
-      ? "No pudimos registrar la cuenta. Revisa los datos o intenta recuperar tu contraseña."
-      : "Revisa tu correo para confirmar tu cuenta antes de entrar.";
+    if (!error) return NextResponse.redirect(
+      new URL("/ingresar?mode=confirmar&next=" + encodeURIComponent(next), origin()),
+      303,
+    );
+    console.warn("account.signup", { code: signupFailureCode(error.code), status: error.status });
+    message = registrationProblem(error.code, error.status);
   } else if (action === "login") {
     const { error } = await client.auth.signInWithPassword({ email, password });
     if (!error) return NextResponse.redirect(new URL(next, origin()), 303);

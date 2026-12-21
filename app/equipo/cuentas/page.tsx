@@ -51,8 +51,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
       <TeamNav admin />
       <section className="dashboard-panel">
         <h2>Registro y acceso</h2>
-        <p>Consulta si cada cuenta confirmó su correo, si ya tiene perfil y si se vinculó a inversiones. Este directorio es de solo lectura.</p>
+        <p>Consulta si cada cuenta confirmó su correo, si ya tiene perfil y si se vinculó a inversiones. Asigna los vehículos individualmente con el correo confirmado de la cuenta.</p>
         <p>El perfil se crea con el primer acceso confirmado. Una asignación pendiente se vincula al entrar a Inversiones con el correo confirmado.</p>
+        <p><Link className="dashboard-cta" href="/mi-cuenta/inversiones">Abrir vehículos y asignar inversionistas</Link></p>
         {rows === null ? <p role="alert">No pudimos consultar las cuentas. Inténtalo nuevamente.</p> : <>
           {!rows.length ? <p>No hay cuentas en esta página.</p> : (
             <div className="team-table-wrap"><table className="team-table">
