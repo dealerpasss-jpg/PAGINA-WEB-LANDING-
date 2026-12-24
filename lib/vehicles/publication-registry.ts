@@ -40,6 +40,8 @@ const reviewedState: Partial<Record<string, NonNullable<Publication['reviewedSta
   "hyundai-elantra-eco-2018": "sold",
   "ford-edge-titanium-2018": "sold",
   "ford-explorer-2015": "sold",
+  // 2013 Explorer remains unverified (VIN and current availability); do not offer for sale.
+  "ford-explorer-xlt-2013": "coming-soon",
   "mercedes-benz-gla-250-4matic-2017": "sold",
   "volvo-s60-t5-2013": "coming-soon",
   "ford-escape-2014": "coming-soon",
