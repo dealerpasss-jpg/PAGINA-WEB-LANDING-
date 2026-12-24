@@ -11,7 +11,11 @@ export default async function ContactoPage({searchParams}:{searchParams:Promise<
   const vehicle=typeof requested==='string'&&requested.length<=100 ? (await readPublicCatalogue()).find(v=>v.slug===requested) : undefined;
   const vehicleIntent = requested !== undefined;
   const available = vehicle?.availability === 'available';
-  const wa = vehicleIntent && !available ? '/contacto' : getWhatsappUrl(vehicle?`Hola, quiero consultar el ${vehicle.title}: https://dealerpasss.com/vehiculos/${vehicle.slug}`:undefined);
+  const wa = vehicleIntent
+    ? available && vehicle
+      ? `https://wa.me/18134078297?text=${encodeURIComponent(`Hola, quiero consultar el ${vehicle.title}: https://dealerpasss.com/vehiculos/${vehicle.slug}`)}`
+      : "/contacto"
+    : getWhatsappUrl();
   return (
     <section className="section wrap contact-grid">
       <div>
