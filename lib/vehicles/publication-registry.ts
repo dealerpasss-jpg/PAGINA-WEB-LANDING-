@@ -6,6 +6,11 @@ import type { Publication } from './publication';
 // New publications link by the public slug, not a private record identifier.
 // The existing unique catalogue_slug column makes this an exact lookup.
 export const approvedInventorySlugs = [
+ // December 24: availability and prices confirmed by owner; exact existing inventory slugs.
+ 'kia-forte-lxs-2019',
+ 'toyota-camry-hybrid-se-2019',
+ 'toyota-prius-iv-2010',
+ 'nissan-rogue-s-2018',
  'jeep-wrangler-2017',
  'ford-escape-2014',
  'mercedes-benz-gla-250-2016',
@@ -39,12 +44,8 @@ const reviewedState: Partial<Record<string, NonNullable<Publication['reviewedSta
   "volvo-s60-t5-2013": "coming-soon",
   "ford-escape-2014": "coming-soon",
   "honda-civic-dx-vp-2010": "coming-soon",
-  "kia-optima-ex-2014": "coming-soon",
   "nissan-versa-sv-2016": "coming-soon",
   "volvo-xc90-2020": "coming-soon",
-  "mercedes-benz-gla-250-2016": "coming-soon",
-  "hyundai-elantra-gls-2013": "coming-soon",
-  "ford-escape-se-2016": "coming-soon",
   "nissan-versa-sr-2020": "coming-soon",
   "kia-optima-lx-2016": "available",
   "nissan-versa-sv-2013": "available",

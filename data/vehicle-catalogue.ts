@@ -1,6 +1,138 @@
 export type CatalogueVehicle = {slug:string;title:string;price:number|null;priceOnRequest?:true;availability?:'available'|'coming-soon'|'sold'|'unverified';specs:string[][];description:string;bodyStyle?:string;photoNotice?:string;originalPhotos?:boolean;referenceImage?:boolean;photos:{src:string;caption:string}[]};
 export const vehicleCatalogue: CatalogueVehicle[] = [
   {
+    "slug": "kia-forte-lxs-2019",
+    "title": "Kia Forte LXS 2019",
+    "bodyStyle": "Sedán",
+    "specs": [
+      [
+        "Año",
+        "2019"
+      ],
+      [
+        "Versión",
+        "LXS"
+      ],
+      [
+        "Millaje",
+        "161.016 mi"
+      ],
+      [
+        "Exterior",
+        "Azul"
+      ],
+      [
+        "Transmisión",
+        "Automática"
+      ]
+    ],
+    "description": "Kia Forte LXS azul con transmisión automática. Explora las fotos de esta unidad y coordina una visita en Tampa.",
+    "price": null,
+    "photos": [
+      {
+        "src": "/vehicles/kia-forte-lxs-2019/presentacion-20261219-01.jpg",
+        "caption": "Vista delantera en ángulo · foto de presentación"
+      }
+    ]
+  },
+  {
+    "slug": "toyota-camry-hybrid-se-2019",
+    "title": "Toyota Camry Hybrid SE 2019",
+    "bodyStyle": "Sedán",
+    "specs": [
+      [
+        "Año",
+        "2019"
+      ],
+      [
+        "Versión",
+        "Hybrid SE"
+      ],
+      [
+        "Exterior",
+        "Blanco"
+      ],
+      [
+        "Combustible",
+        "Híbrido"
+      ]
+    ],
+    "description": "Toyota Camry Hybrid SE blanco. Explora las fotos de esta unidad y coordina una visita en Tampa.",
+    "price": null,
+    "photos": [
+      {
+        "src": "/vehicles/toyota-camry-hybrid-se-2019/presentacion-20261219-01.jpg",
+        "caption": "Vista delantera en ángulo · foto de presentación"
+      }
+    ]
+  },
+  {
+    "slug": "toyota-prius-iv-2010",
+    "title": "Toyota Prius IV 2010",
+    "bodyStyle": "Hatchback",
+    "specs": [
+      [
+        "Año",
+        "2010"
+      ],
+      [
+        "Versión",
+        "IV"
+      ],
+      [
+        "Millaje reportado",
+        "192.123 mi"
+      ],
+      [
+        "Exterior",
+        "Blanco"
+      ],
+      [
+        "Combustible",
+        "Híbrido"
+      ]
+    ],
+    "description": "Toyota Prius IV híbrido blanco. Explora las fotos de esta unidad y coordina una visita en Tampa.",
+    "price": null,
+    "photos": [
+      {
+        "src": "/vehicles/toyota-prius-iv-2010/presentacion-20261219-01.jpg",
+        "caption": "Vista delantera en ángulo · foto de presentación"
+      }
+    ]
+  },
+  {
+    "slug": "nissan-rogue-s-2018",
+    "title": "Nissan Rogue S 2018",
+    "bodyStyle": "SUV",
+    "specs": [
+      [
+        "Año",
+        "2018"
+      ],
+      [
+        "Versión",
+        "S"
+      ],
+      [
+        "Millaje",
+        "159.322 mi"
+      ],
+      [
+        "Exterior",
+        "Azul oscuro"
+      ]
+    ],
+    "description": "Nissan Rogue S azul oscuro. Explora las fotos de esta unidad y coordina una visita en Tampa.",
+    "price": null,
+    "photos": [
+      {
+        "src": "/vehicles/nissan-rogue-s-2018/presentacion-20261219-01.jpg",
+        "caption": "Vista delantera en ángulo · foto de presentación"
+      }
+    ]
+  },
+  {
     slug: 'mazda6-grand-touring-2016',
     title: 'Mazda6 Grand Touring 2016',
     price: 850000,
