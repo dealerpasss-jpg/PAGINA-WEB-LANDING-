@@ -46,3 +46,25 @@ test('owner authorization occurs before inventory query; no profile or inventory
  assert.match(code,/user\?\.email_confirmed_at/);assert.match(code,/force-dynamic/);assert.doesNotMatch(code,/\.(?:upsert|insert|update|delete)\(/);
  assert.doesNotMatch(code,/select\('\*'\)/);
 });
+
+test('3D campus provides 40 unique, valid projected spaces in two distinct courts',async()=>{
+ const {CAMPUS_BAYS}=await import('../components/investments/dealer-campus-assets.ts');
+ assert.equal(CAMPUS_BAYS.length,40);
+ assert.deepEqual(CAMPUS_BAYS.map(b=>b.number),Array.from({length:40},(_,i)=>i+1));
+ assert.deepEqual(['A','B','C','D'].map(sector=>CAMPUS_BAYS.filter(b=>b.sector===sector).length),[8,8,12,12]);
+ assert.ok(CAMPUS_BAYS.every(b=>b.x-b.width/2>=0&&b.x+b.width/2<=100&&b.y-b.height/2>=0&&b.y+b.height/2<=100));
+ assert.equal(CAMPUS_BAYS.filter(b=>b.angle===0).length,16);
+});
+test('3D aerial and frontal assets are scoped to verified stock paint and model',async()=>{
+ const {CAR_SPRITES}=await import('../components/investments/dealer-car-sprites.ts');
+ const {CAR_FRONT_SPRITES}=await import('../components/investments/dealer-car-front-sprites.ts');
+ const stock=dealerStock(rows,presentedVehicleCatalogue,manifest);
+ for(const car of stock.cars){
+   const slug=car.slug!;
+   assert.equal(CAR_SPRITES[slug].color,car.color);
+   assert.equal(CAR_FRONT_SPRITES[slug].color,car.color);
+   assert.match(CAR_SPRITES[slug].src,/^data:image\/webp;base64,/);
+   assert.match(CAR_FRONT_SPRITES[slug].src,/^data:image\/webp;base64,/);
+ }
+ assert.equal(Object.keys(CAR_SPRITES).length,16);
+});
