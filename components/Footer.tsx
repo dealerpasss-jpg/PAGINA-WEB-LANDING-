@@ -14,6 +14,7 @@ export default function Footer() {
         <div>
           <Link href="/#main-content" aria-label="DealerPass, inicio"><Logo variant="dark" /></Link>
           <p>Acceso. Criterio. Control.</p>
+          <a href="https://www.instagram.com/dealerpasss/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de DealerPass" style={{display:"inline-flex",alignItems:"center",gap:8,marginTop:16}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram · @dealerpasss</span></a>
         </div>
         <div>
           <span className="footer-label">Explora</span>
