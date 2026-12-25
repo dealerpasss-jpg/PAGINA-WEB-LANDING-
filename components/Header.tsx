@@ -87,6 +87,7 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
+          {!workspace && <a className="hidden xl:inline-flex" href="https://www.instagram.com/dealerpasss/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de DealerPass" title="Instagram · @dealerpasss"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>}
         </nav>
         <div className="header-actions">
           {!workspace && <Suspense fallback={<><Link className="header-auth-link" href="/ingresar">Ingresar</Link><Link className="header-signup" href="/ingresar?mode=registro">Crear cuenta</Link></>}><AuthLinks /></Suspense>}
@@ -130,6 +131,7 @@ export default function Header() {
                 {l.label}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
               </Link>
             ))}
+            {!workspace && <a href="https://www.instagram.com/dealerpasss/" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Instagram · @dealerpasss <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>}
           </nav>
           {!workspace && <section className={styles.account} aria-label="Acceso a tu cuenta">
             <div className={styles.accountHeading}><span className={styles.groupLabel}>TU ESPACIO</span><Link href="/mi-cuenta" onClick={() => setOpen(false)}>Mi espacio <ArrowIcon direction="right" /></Link></div>
