@@ -68,3 +68,12 @@ test('3D aerial and frontal assets are scoped to verified stock paint and model'
  }
  assert.equal(Object.keys(CAR_SPRITES).length,16);
 });
+
+test('V4 measured painted parking hitboxes do not overlap',async()=>{
+ const {CAMPUS_BAYS,CAMPUS_ASPECT}=await import('../components/investments/dealer-campus-assets.ts');
+ assert.equal(CAMPUS_ASPECT,'1338 / 1176');
+ for(let i=0;i<CAMPUS_BAYS.length;i++)for(let j=i+1;j<CAMPUS_BAYS.length;j++){
+  const a=CAMPUS_BAYS[i],b=CAMPUS_BAYS[j];
+  assert.ok(Math.abs(a.x-b.x)>=(a.width+b.width)/2-0.0001 || Math.abs(a.y-b.y)>=(a.height+b.height)/2-0.0001, `overlap: ${a.number}, ${b.number}`);
+ }
+});
