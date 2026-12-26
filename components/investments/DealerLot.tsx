@@ -65,7 +65,7 @@ function VehicleDetail({car,slot,onClose}:{car:DealerCar;slot:number|null;onClos
      <div className={styles.showroomHud}><span>DP / STUDIO</span><span>CAM 02 • FRONT</span></div>
      <div className={styles.stageGrid} aria-hidden="true"/>
      <div className={styles.carOnStage}><Sprite car={car} front/></div>
-     <div className={styles.stageBottom}><span>{car.slug&&CAR_SPRITES[car.slug]?.color===car.color?'Miniatura 3D de referencia':'Ilustración de referencia'}</span><span>{car.color??'Color por confirmar'}</span></div>
+     <div className={styles.stageBottom}><span>{car.slug&&CAR_SPRITES[car.slug]?.color===car.color?'Miniatura ilustrada de referencia':'Ilustración de referencia'}</span><span>{car.color??'Color por confirmar'}</span></div>
     </section>
     <section className={styles.gallery} aria-label="Fotografías del vehículo">
       {photo?<><Image className={styles.vehiclePhoto} src={photo.src} alt={car.title+' · '+photo.caption} loading="eager" unoptimized width={900} height={600} sizes="(max-width: 650px) 90vw, 45vw"/><div className={styles.galleryBar}><button disabled={index===0} type="button" aria-label="Foto anterior" onClick={()=>setIndex(i=>i-1)}>‹</button><span role="status">{index+1} / {car.photos.length} · {photo.caption}</span><button disabled={index===car.photos.length-1} type="button" aria-label="Foto siguiente" onClick={()=>setIndex(i=>i+1)}>›</button></div>{car.photoNotice&&<small>{car.photoNotice}</small>}</>:<div className={styles.photoEmpty}><span>DP / EXPEDIENTE</span><strong>Fotos pendientes</strong><p>Las fotografías de esta unidad aún no están en su ficha.</p></div>}
